@@ -1,0 +1,1 @@
+Welcome to the vraptor4 wiki!
