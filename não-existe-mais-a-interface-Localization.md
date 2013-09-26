@@ -1,5 +1,5 @@
-No lugar de receber a `Localization`, e chamar o método `.getLocale()` ou `.getBundle()`, 
-<br>agora você pode injetar diretamente esses elementos, algo como:
+No lugar de receber a `Localization` e chamar os métodos `.getLocale()` ou <br>
+`.getBundle()`, agora você pode injetar diretamente esses elementos, algo como:
 ```Java
 public class MinhaClasse {
 
