@@ -1,8 +1,6 @@
 <br>
-Umas das principais mudanças do novo interceptor, é que você não precisa <br> 
-mais implementar a interface `Interceptor`, basta a annotação `@Intercepts`. <br>
-Uma das vantagens da remoção da interface, é que agora você não precisa mais <br>
-escrever o método `accept` se ele sempre for retornar `true`, como no exemplo:
+Umas das principais mudanças do novo interceptor é que você não precisa mais implementar a interface `Interceptor`,<br> basta ter a annotação `@Intercepts` e utilizar nossas novas anotações de acordo com as convenções que serão explicadas<br> 
+aqui. Uma das vantagens da remoção da interface, é que agora você não precisa mais escrever o método `accept` se ele<br> sempre for retornar `true`. Note a seguir um interceptor no modelo anterior:
 ```Java
 @Intercepts(after= ... , before= ...)
 public class MeuInterceptor implements Interceptor {
@@ -21,3 +19,5 @@ public class MeuInterceptor implements Interceptor {
 		return true;
 	}
 ```
+
+doing...
