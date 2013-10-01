@@ -22,4 +22,4 @@ Agora você pode fazer:
 
         // lógica de filtro
 ```
-Todos os parâmetros estarão disponiveis pela jsp com EL: `${interalo.inicio}` 
+Todos os parâmetros estarão disponiveis pela jsp com EL: `${intervalo.inicio}` 
