@@ -97,6 +97,6 @@ Repare como essa classe está completamente independente da API de `javax.servle
 /clients/view?id=3  invoca view(3l) e devolve ${client} ao JSP
 ```
 
-Mais para a frente veremos como é fácil trocar a URI /clients/view?id=3 para /clients/view/3, deixando a URI mais elegante.
+Mais para a frente veremos como é fácil trocar a URI `/clients/view?id=3` para `/clients/view/3`, deixando a URI mais elegante.
 
 O ClientDao será injetado pelo VRaptor, como também veremos adiante. Você já pode passar para o Guia inicial de 10 minutos.
