@@ -23,7 +23,7 @@ A localização dos componentes pode ser alterada utilizando a seguinte configur
 
 ###Criando seu próprio converter
 
-Todos os conversores devem implementar a interface Converter do vraptor. A classe concreta definirá o tipo que ela é capaz de converter e será invocada com o valor do parâmetro do request e o tipo alvo.
+Todos os conversores devem implementar a interface `Converter` do vraptor. A classe concreta definirá o tipo que ela é capaz de converter e será invocada com o valor do parâmetro do request e o tipo alvo.
 
 ```java
 public interface Converter<T> {
@@ -50,7 +50,7 @@ public class LongConverter implements Converter<Long> {
 }
 ```
 
-A seguir, a implementação de LongConverter mostra como tudo isso pode ser utilizado de maneira bem simples:
+A seguir, a implementação de `LongConverter` mostra como tudo isso pode ser utilizado de maneira bem simples:
 
 ```
 @Convert(Long.class)
@@ -73,9 +73,10 @@ public class LongConverter implements Converter<Long> {
 
 ###Sobrescrevendo o comportamento dos conversores existentes
 
-Você pode sobrescrever qualquer converter já existente no VRaptor. Para isso basta estender a classe, como no exemplo abaixo:
+Você pode sobrescrever qualquer converter já existente no VRaptor. Para isso basta estender a classe anotando-a com `@Specializes`, como no exemplo abaixo:
 
 ```java
+@Specializes
 public class MyLongConverter extends LongConverter {
 	// ---
 }
