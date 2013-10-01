@@ -33,3 +33,8 @@ Você vai chamar diretamente o `getString` do bundle:
 ```Java
 bundle.getString("key");
 ```
+
+
+novo modelo de interceptor sem Interface
+
+TODO
