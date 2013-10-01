@@ -8,9 +8,55 @@ Calendar, Date e Joda-time
 
 Calendar e Date são suportados por padrão usando a localização da sua aplicação.
 
+Existem conversores para os principais tipos do Joda-time como DateTime, LocalDate, LocalDateTime e LocalTime. Os conversores do Joda-time são ativados automaticamente se você tiver o joda-time no classpath.
+
 Definindo a localização (Locale) da aplicação
+
+A localização dos componentes pode ser alterada utilizando a seguinte configuração no web.xml:
 
 	<context-param>
 		<param-name>javax.servlet.jsp.jstl.fmt.locale</param-name>
 		<param-value>pt_BR</param-value>
 	</context-param>
+
+Criando seu próprio converter
+
+Todos os conversores devem implementar a interface Converter do vraptor. A classe concreta definirá o tipo que ela é capaz de converter e será invocada com o valor do parâmetro do request e o tipo alvo.
+
+public interface Converter<T> {
+    T convert(String value, Class<? extends T> type);
+}
+
+Além disso, seu conversor deve ser anotado com o tipo que seu conversor é capaz de converter, para isso utilize a anotação `@Convert`:
+
+@Convert(Long.class)
+public class LongConverter implements Converter<Long> {
+    // ...
+}
+
+Por fim, lembre-se de dizer se seu conversor pode ser instanciado em um escopo de `Application`, `Session` ou `Request`, assim como recursos e componentes quaisquer do VRaptor. Por exemplo, um conversor que não requer nenhuma informação do usuário logado pode ser registrado no escopo de `Application` e instanciado uma única vez:
+
+@Convert(Long.class)
+@ApplicationScoped
+public class LongConverter implements Converter<Long> {
+    // ...
+}
+
+A seguir, a implementação de LongConverter mostra como tudo isso pode ser utilizado de maneira bem simples:
+
+	@Convert(Long.class)
+	@ApplicationScoped
+	public class LongConverter implements Converter<Long> {
+	
+		public Long convert(String value, Class<? extends Long> type, ResourceBundle bundle) {
+			if (isNullOrEmpty(value)) {
+				return null;
+			}
+			
+			try {
+				return Long.valueOf(value);
+			} catch (NumberFormatException e) {
+				throw new ConversionException(new ConversionMessage("is_not_a_valid_integer", value));
+			}
+		}
+	}
