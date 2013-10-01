@@ -10,14 +10,14 @@ Você pode ajudar escrevendo Javadocs, melhorando o conteúdo do site, com algum
 
 <h3>Reportando bugs e sugerindo novas funcionalidades</h3>
 
-Se você encontrou um bug, avise a equipe de desenvolvimento do VRaptor usando as <a href="http://groups.google.com/group/caelum-vraptor">listas de discussões para usuários</a> ou a <a href="http://groups.google.com/group/caelum-vraptor-dev">lista de desenvolvedores</a>. Você também pode cadastrar uma <a href="http://github.com/caelum/vraptor/issues">issue no Github</a>.
+Se você encontrou um bug, avise a equipe de desenvolvimento do VRaptor usando as <a href="http://groups.google.com/group/caelum-vraptor">listas de discussões para usuários</a> ou a <a href="http://groups.google.com/group/caelum-vraptor-dev">lista de desenvolvedores</a>. Você também pode cadastrar uma <a href="http://github.com/caelum/vraptor4/issues">issue no Github</a>.
 
 
 <h3>Colaborando com código</h3>
 
 Se você tem alguma melhoria que gostaria de ver no VRaptor, envie sua sugestão para os desenvolvedores na <a href="http://groups.google.com/group/caelum-vraptor-dev">lista de discussão</a>. Se você já implementou a melhoria, envie seu pull request pelo Github.
 
-Você pode resolver umas das <a href="http://github.com/caelum/vraptor/issues">issues cadastradas no Github</a>, enviando-nos um pull request com as suas alterações.
+Você pode resolver umas das <a href="http://github.com/caelum/vraptor4/issues">issues cadastradas no Github</a>, enviando-nos um pull request com as suas alterações.
 
 O VRaptor é um Framework Web MVC focado em simplicidade e facilidade de uso. Quando você implementar algo, cuide para seguir as boas práticas de Orientação a Objetos e baixo acoplamento, uso de composição ao invés de herança, convenção ao invés de configurações e um código bem estruturado. Não deixe, também, de escrever os Javadocs e classes de testes unitários.
 
