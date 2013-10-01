@@ -1,71 +1,85 @@
 O VRaptor possui validação com o Bean Validation. Basta você anotar seu modelo definindo as _constraints_.
 
-	public class Cliente {
+```java
+public class Cliente {
 	@NotEmpty @Size(min=10, max=50) private String nome;
 	
 	@Past private Date nascimento;
-	}
+}
+```
 
-	public void cadastrar(@NotNull @Valid Cliente cliente) {
-		// em caso de erros irá redirecionar para a página de formulário
-		validation.onErrorForwardTo(this).formulario(); 
-	}
+```java
+public void cadastrar(@NotNull @Valid Cliente cliente) {
+	// em caso de erros irá redirecionar para a página de formulário
+	validation.onErrorForwardTo(this).formulario(); 
+}
 
-Dependências
+###Dependências
 
-Para ativar a validação é necessário ter no classpath alguma implementação para o Bean Validator. Se você optar por usar o Hibernate validator em seu projeto maven, basta incluir no classpath o artefato:
+Para ativar a validação é necessário ter no _classpath_ alguma implementação para o Bean Validator. Se você optar por usar o Hibernate validator em seu projeto maven, basta incluir no _classpath_ o artefato:
 
-	<dependency>
-		<groupId>org.hibernate</groupId>
-		<artifactId>hibernate-validator-cdi</artifactId>
-		<version>5.0.1.Final</version>
-	</dependency>
+```xml
+<dependency>
+	<groupId>org.hibernate</groupId>
+	<artifactId>hibernate-validator-cdi</artifactId>
+	<version>5.0.1.Final</version>
+</dependency>
+```
 
-Criando validações customizadas
+###Criando validações customizadas
 
 Com o Bean Validator você pode criar anotações com suas validações customizadas. Se você quer, por exemplo, validar se o login de um usuário já está em uso, basta criar o código abaixo:
 
-	public @interface LoginAvailable {
-		String message() default "O login escolhido já existe.";
-	}
+```java
+public @interface LoginAvailable {
+	String message() default "O login escolhido já existe.";
+}
 
-	public class LoginAvailableValidator implements ConstraintValidator<LoginAvailable, User> {
-		
-		@Inject private UserDao userDao;
+```java
+public class LoginAvailableValidator implements ConstraintValidator<LoginAvailable, User> {
+	
+	@Inject private UserDao userDao;
 
-		public boolean isValid(User user, ConstraintValidatorContext context) {
-			return !userDao.containsUserWithLogin(user.getLogin());
-		}
+	public boolean isValid(User user, ConstraintValidatorContext context) {
+		return !userDao.containsUserWithLogin(user.getLogin());
 	}
+}
+```
 
 Note no código que é possível injetar qualquer componente gerenciável pelo CDI, que pode ser uma DAO ou qualquer outro componente.
 
-Redirecionando em caso de erro
+###Redirecionando em caso de erro
 
 Quando ocorre um erro de validação, você pode redirecionar o usuário para qualquer outra tela. Abaixo alguns exemplos:
 
-
-	validator.onErrorForwardTo(MusicController.class).list() ==> validator.onErrorUse(logic()).forwardTo(MusicController.class).list();
-	validator.onErrorRedirectTo(MusicController.class).list() ==> validator.onErrorUse(logic()).redirectTo(MusicController.class).list();
-	validator.onErrorUsePageOf(MusicController.class).list() ==> validator.onErrorUse(page()).of(MusicController.class).list();
-	validator.onErrorSendBadRequest() ==> validator.onErrorUse(status()).badRequest(errors);
+```java
+validator.onErrorForwardTo(MusicController.class).list() ==> validator.onErrorUse(logic()).forwardTo(MusicController.class).list();
+validator.onErrorRedirectTo(MusicController.class).list() ==> validator.onErrorUse(logic()).redirectTo(MusicController.class).list();
+validator.onErrorUsePageOf(MusicController.class).list() ==> validator.onErrorUse(page()).of(MusicController.class).list();
+validator.onErrorSendBadRequest() ==> validator.onErrorUse(status()).badRequest(errors);
+```
 
 Além disso, se o redirecionamento é para um método do mesmo controller, podemos usar:
 
-	validator.onErrorForwardTo(this).list() ==> validator.onErrorUse(logic()).forwardTo(this.getClass()).list();
-	validator.onErrorRedirectTo(this).list() ==> validator.onErrorUse(logic()).redirectTo(this.getClass()).list();
-	validator.onErrorUsePageOf(this).list() ==> validator.onErrorUse(page()).of(this.getClass()).list();
+```java
+validator.onErrorForwardTo(this).list() ==> validator.onErrorUse(logic()).forwardTo(this.getClass()).list();
+validator.onErrorRedirectTo(this).list() ==> validator.onErrorUse(logic()).redirectTo(this.getClass()).list();
+validator.onErrorUsePageOf(this).list() ==> validator.onErrorUse(page()).of(this.getClass()).list();
+```
 
-Mostrando os erros de validação no JSP
+###Mostrando os erros de validação no JSP
 
 Quando existem erros de validação, o VRaptor coloca um atributo na requisição chamado errors contendo a lista de erros, então você pode mostrá-los na sua JSP de um jeito parecido com:
 
+```xml
 	<c:forEach var="error" items="${errors}">
 		${error.category} - ${error.message}<br />
 	</c:forEach>
+```
 
 Você também pode buscar por um erro somente de uma determinada categoria:
 
+```xml
 	<input type="text" name="title" />
 	<span class="error">${errors.asMap().title} // retorna a mensagem para o campo title
-
+```
