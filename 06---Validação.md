@@ -35,6 +35,7 @@ Com o Bean Validator você pode criar anotações com suas validações customiz
 public @interface LoginAvailable {
 	String message() default "O login escolhido já existe.";
 }
+```
 
 ```java
 public class LoginAvailableValidator implements ConstraintValidator<LoginAvailable, User> {
