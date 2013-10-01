@@ -3,12 +3,9 @@
 Para registrar objetos a serem acessados na view, usamos o método include:
 
 ```java
-@Resource
+@Controller
 class ClientController {
-    private final Result result;
-    public ClientController(Result result) {
-        this.result = result;
-    }
+    @Inject private final Result result;
 
     public void busca(int id) {
         result.include("mensagem", "Alguma mensagem");
@@ -21,12 +18,9 @@ Agora as variáveis `mensagem` e `cliente` estão disponíveis para uso em seu t
 É possível registrar o objeto por meio da invocação do método include com um único argumento:
 
 ```java
-@Resource
+@Controller
 class ClientController {
-    private final Result result;
-    public ClientController(Result result) {
-        this.result = result;
-    }
+    @Inject private final Result result;
 
     public void busca(int id) {
         result.include("Alguma mensagem").include(new Cliente(id));
@@ -63,7 +57,7 @@ public class FreemarkerPathResolver extends DefaultPathResolver {
 }
 ```
 
-Desse jeito, a lógica irá renderizar a view `/WEB-INF/freemarker/clients/list.ftl`. Se, ainda assim, isso não for o suficiente, você pode implementar a interface `PathResolver` e fazer qualquer convenção que você queira, não esquecendo de anotar a classe com @Specializes.
+Desse jeito, a lógica irá renderizar a view `/WEB-INF/freemarker/clients/list.ftl`. Se, ainda assim, isso não for o suficiente, você pode implementar a interface `PathResolver` e fazer qualquer convenção que você queira, não esquecendo de anotar a classe com `@Specializes`.
 
 ###View
 
@@ -86,61 +80,36 @@ public class ClientsController {
 
 Por padrão, existem estes tipos de views implementadas:
 
-<ul>
-	<li>Results.logic(), que vai redirecionar para uma outra lógica qualquer do sistema</li>
-
-	<li>Results.page(), que vai redirecionar diretamente para uma página, podendo ser um JSP, um HTML, ou qualquer URI relativa ao web application dir, ou ao contexto da aplicação.</li>
-
-	<li>Results.http(), que manda informações do protocolo HTTP como status codes e headers.</li>
-
-	<li>Results.status(), manda status codes com mais informações.</li>
-
-	<li>Results.referer(), que usa o header Referer para fazer redirects ou forwards.</li>
-
-	<li>Results.nothing(), apenas retorna o código de sucesso (HTTP 200 OK).</li>
-
-	<li>Results.xml(), serializa objetos em XML.</li>
-
-	<li>Results.json(), serializa objetos em JSON.</li>
-
-	<li>Results.representation(), serializa objetos em um formato determinado pela requisição (parâmetro _format ou header Accept)</li>
-</ul>
+* Results.logic(), que vai redirecionar para uma outra lógica qualquer do sistema
+* Results.page(), que vai redirecionar diretamente para uma página, podendo ser um JSP, um HTML, ou qualquer URI relativa ao web application dir, ou ao contexto da aplicação.
+* Results.http(), que manda informações do protocolo HTTP como status codes e headers.
+* Results.status(), manda status codes com mais informações.
+* Results.referer(), que usa o header Referer para fazer redirects ou forwards.
+* Results.nothing(), apenas retorna o código de sucesso (HTTP 200 OK).
+* Results.xml(), serializa objetos em XML.
+* Results.json(), serializa objetos em JSON.
+* Results.representation(), serializa objetos em um formato determinado pela requisição (parâmetro _format ou header Accept)
 
 ###Atalhos no Result
 
 Alguns redirecionamentos são bastante utilizados, então foram criados atalhos para eles. Os atalhos disponíveis são:
 
-<ul>
-	<li>result.forwardTo("/some/uri") ==> result.use(page()).forward("/some/uri");</li>
-
-	<li>result.redirectTo("/some/uri") ==> result.use(page()).redirect("/some/uri)</li>
-
-	<li>result.permanentlyRedirectTo("/some/uri") ==> result.use(status()).movedPermanentlyTo("/some/uri");</li>
-
-	<li>result.forwardTo(ClientController.class).list() ==> result.use(logic()).forwardTo(ClientController.class).list();</li>
-
-	<li>result.redirectTo(ClientController.class).list() ==> result.use(logic()).redirectTo(ClientController.class).list();</li>
-
-	<li>result.of(ClientController.class).list() ==> result.use(page()).of(ClientController.class).list();</li>
-
-	<li>result.permanentlyRedirectTo(Controller.class) ==> use(status()).movedPermanentlyTo(Controller.class);</li>
-
-	<li>result.notFound()	 ==> use(status()).notFound()</li>
-
-	<li>result.nothing()	 ==> use(nothing());</li>
-</ul>
+* result.forwardTo("/some/uri") ==> result.use(page()).forward("/some/uri");
+* result.redirectTo("/some/uri") ==> result.use(page()).redirect("/some/uri)
+* result.permanentlyRedirectTo("/some/uri") ==> result.use(status()).movedPermanentlyTo("/some/uri");
+* result.forwardTo(ClientController.class).list() ==> result.use(logic()).forwardTo(ClientController.class).list();
+* result.redirectTo(ClientController.class).list() ==> result.use(logic()).redirectTo(ClientController.class).list();
+* result.of(ClientController.class).list() ==> result.use(page()).of(ClientController.class).list();
+* result.permanentlyRedirectTo(Controller.class) ==> use(status()).movedPermanentlyTo(Controller.class);
+* result.notFound()	 ==> use(status()).notFound()
+* result.nothing()	 ==> use(nothing());
 
 Além disso, se o redirecionamento é para um método do mesmo Controller, podemos usar:
 
-<ul>
-	<li>result.forwardTo(this).list() ==> result.use(logic()).forwardTo(this.getClass()).list();</li>
-
-	<li>result.redirectTo(this).list() ==> result.use(logic()).redirectTo(this.getClass()).list();</li>
-
-	<li>result.of(this).list() ==> result.use(page()).of(this.getClass()).list();</li>
-
-	<li>result.permanentlyRedirectTo(this) ==> use(status()).movedPermanentlyTo(this.getClass());</li>
-</ul>
+* result.forwardTo(this).list() ==> result.use(logic()).forwardTo(this.getClass()).list();
+* result.redirectTo(this).list() ==> result.use(logic()).redirectTo(this.getClass()).list();
+* result.of(this).list() ==> result.use(page()).of(this.getClass()).list();
+* result.permanentlyRedirectTo(this) ==> use(status()).movedPermanentlyTo(this.getClass());
 
 ###Redirecionamento e forward
 
@@ -174,12 +143,11 @@ lista.jsp:
 
 Muitas vezes, precisamos renderizar formatos diferentes para uma mesma lógica. Por exemplo queremos retornar um JSON, em vez de um HTML. Para fazer isso, podemos definir o Header Accepts da requisição para que aceite o tipo desejado, ou colocar um parâmetro &#95;format na requisição.
 
-Se o formato for JSON, a view renderizada por padrão será: /WEB-INF/jsp/{controller}/{logic}.json.jsp, ou seja, em geral será renderizada a view: /WEB-INF/jsp/{controller}/{logic}.{formato}.jsp. Se o formato for HTML você não precisa colocá-lo no nome do arquivo.
-O parâmetro &#95;format tem prioridade sobre o header Accepts.
+Se o formato for JSON, a view renderizada por padrão será: `/WEB-INF/jsp/{controller}/{logic}.json.jsp`, ou seja, em geral será renderizada a view: `/WEB-INF/jsp/{controller}/{logic}.{formato}.jsp`. Se o formato for HTML você não precisa colocá-lo no nome do arquivo. O parâmetro `&#95;format` tem prioridade sobre o header Accepts.
 
 ###Ajax: construindo na view
 
-Para devolver um JSON na sua view, basta que sua lógica disponibilize o objeto para a view, e dentro da view você forme o JSON como desejar. Como no exemplo, o seu /WEB-INF/jsp/clients/load.json.jsp:
+Para devolver um JSON na sua view, basta que sua lógica disponibilize o objeto para a view, e dentro da view você forme o JSON como desejar. Como no exemplo, o seu `/WEB-INF/jsp/clients/load.json.jsp`:
 
 ```javascript
 { nome: '${client.name}', id: '${client.id}' }
@@ -252,7 +220,7 @@ Vai resultar em algo parecido com:
 }}
 ```
 
-Você pode também excluir os campos de tipo primitivo da serialização:
+Você pode também excluir alguns da serialização:
 
 ```java
 result.use(json()).from(usuario).exclude("senha").serialize();
@@ -267,17 +235,18 @@ Vai resultar em algo parecido com:
 }}
 ```
 
-Ou ainda você pode serializar recursivamente (cuidado com ciclos):
+Você também pode excluir ou incluir vários campos.
 
 ```java
-result.use(json()).from(usuario).recursive().serialize();
-result.use(xml()).from(usuario).recursive().serialize();
+result.use(json()).from(usuario).recursive().serialize(); // inclui todos os campos recursivamente
+result.use(xml()).from(usuario).exclude("email").serialize(); // excluir o campo email
+result.use(xml()).from(usuario).excludeAll().serialize(); // exclui todos os campos
 ```
 
 A implementação padrão é baseada no XStream, então é possível configurar a serialização por anotações ou configurações diretas ao XStream, bastando criar a classe:
 
 ```java
-@Component
+@Specializes
 public class CustomXMLSerialization extends XStreamXMLSerialization {
 //or public class CustomJSONSerialization extends XStreamJSONSerialization {
     //delegate constructor
@@ -291,27 +260,23 @@ public class CustomXMLSerialization extends XStreamXMLSerialization {
 }
 ```
 
-<h3>Serializando Collections</h3>
+###Serializando Collections###
 
-Ao serializar coleções, o padrão é colocar a tag "list" em volta dos elementos:
+Ao serializar coleções, o padrão é colocar a tag `list` em volta dos elementos:
 
-{% highlight java %}
+```java
 List<Cliente> clientes = ...;
 result.use(json()).from(clientes).serialize();
 //ou
 result.use(xml()).from(clientes).serialize();
-{% endhighlight %}
+```
 
 Vai resultar em algo como:
 
 ```javascript
 {"list": [
-	{
-		"nome": "Joao"
-	},
-	{
-		"nome": "Maria"
-	}
+	{ "nome": "Joao" },
+	{ "nome": "Maria" }
 ]}
 ```
 
