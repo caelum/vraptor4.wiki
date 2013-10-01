@@ -1,1 +1,0 @@
-Explicar como sobrescrever os componentes, uso de alternatives e specializes.
