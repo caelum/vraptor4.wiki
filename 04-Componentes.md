@@ -1,6 +1,6 @@
 ###O que são componentes?
 
-Componentes são instâncias de classes que seu projeto precisa para executar tarefas ou armazenar estados em diferentes situações. 
+Componentes são instâncias de classes que seu projeto precisa para executar tarefas ou armazenar estados em diferentes situações.
 
 Exemplos clássicos de uso de componentes seriam os DAOs, enviadores de email etc. A sugestão de boa prática indica sempre criar uma interface para seus componentes. Dessa maneira seu código também fica mais fácil de ser testado unitariamente.
 
@@ -26,6 +26,8 @@ public class ClienteDao {
   }
 }
 ```
+
+Todos os componentes do VRaptor são gerenciados pelo CDI (Context Dependency Injection) do Java EE 7. Desta forma todas as funcionalidades presentes no CDI estão presentes no VRaptor. Saiba mais <a href="http://blog.caelum.com.br/use-cdi-no-seu-proximo-projeto-java/">aqui</a> e <a href="http://docs.oracle.com/javaee/7/tutorial/doc/cdi-basic.htm">aqui</a>.
 
 ###Escopos
 
@@ -63,43 +65,36 @@ Você pode pesquisar mais sobre os escopos do CDI aqui: http://docs.oracle.com/j
 
 Muitas vezes você quer receber como dependência da sua classe alguma classe que não é do seu projeto, como por exemplo uma Session do Hibernate ou um EntityManager da JPA.
 
-Para poder fazer isto, basta criar um ComponentFactory:
+Para poder fazer isto, basta criar um `Produces`:
 
 ```java
-@Component
-public class SessionCreator implements ComponentFactory<Session> {
+@RequestScoped
+public class SessionCreator {
 
-    private final SessionFactory factory;
-    private Session session;
+    @Inject private SessionFactory sessionFactory;
 
-    public SessionCreator(SessionFactory factory) {
-        this.factory = factory;
+    @Produces @RequestScoped
+    public Session getSession() {
+        return sessionFactory.openSession();
     }
 
-    @PostConstruct
-    public void create() {
-        this.session = factory.openSession();
-    }
-
-    public Session getInstance() {
-        return session;
-    }
-
-    @PreDestroy
-    public void destroy() {
-        this.session.close();
+    public void close(@Disposes Session session) {
+        if (session.isOpen()) {
+            session.close();
+        }
     }
 }
+
 ```
 
-Note que você pode adicionar os listeners `@PostConstruct` e `@PreDestroy` para controlar a criação e destruição dos recursos que você usa. Isso funciona para qualquer componente que você registrar no VRaptor.
+Você pode também adicionar os listeners `@PostConstruct`, `@PreDestroy` e `@Disposes` para controlar a criação e destruição dos recursos que você usa. Isso funciona para qualquer componente que você registrar no VRaptor.
 
 ###Injeção de dependências
 
 O VRaptor utiliza um de seus provedores de injeção de dependências para controlar o que é necessário para instanciar cada um de seus componentes e recursos. Sendo assim, os dois exemplos anteriores permitem que quaisquer um dos seus recursos ou componentes recebam um `ClienteDao` em seu construtor, por exemplo:
 
 ```java
-@Resource
+@RequestScoped
 public class ClienteController {
     private ClienteDao dao;
 
@@ -115,15 +110,3 @@ public class ClienteController {
 }
 ```
 
-Também é possível usar injeção de dependências em métodos. No entanto quando houver redirect ou forward para métodos com injeção desta forma, os objetos não serão injetados, recebendo `null`.
-
-```java
-@Resource
-public class ClienteController {
-
-    @Post
-    public void adiciona(Cliente cliente, ClienteDao dao) {
-        dao.adiciona(cliente);
-    }
-}
-```
