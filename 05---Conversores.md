@@ -6,9 +6,9 @@ São suportados utilizando o padrão de localização da sua aplicação.
 
 ###Calendar, Date e Joda-time
 
-Calendar e Date são suportados por padrão usando a localização da sua aplicação.
+`Calendar` e `Date` são suportados por padrão usando a localização da sua aplicação.
 
-Existem conversores para os principais tipos do Joda-time como DateTime, LocalDate, LocalDateTime e LocalTime. Os conversores do Joda-time são ativados automaticamente se você tiver o joda-time no classpath.
+Existem conversores para os principais tipos do Joda-time como `DateTime`, `LocalDate`, `LocalDateTime` e `LocalTime`. Os conversores do Joda-time são ativados automaticamente se você tiver o joda-time no classpath.
 
 ###Definindo a localização (Locale) da aplicação
 
