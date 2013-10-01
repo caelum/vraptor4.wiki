@@ -3,7 +3,7 @@
 O exemplo a seguir mostra como disponibilizar o download para seu cliente.
 Note novamente a simplicidade na implementação:
 
-	@Resource
+	@Controller
 	public class PerfilController {
 		
 		public File foto(Perfil perfil) {
@@ -15,7 +15,7 @@ Note novamente a simplicidade na implementação:
 
 Se você quiser adicionar mais informações ao download você pode retornar um FileDownload:
 
-	@Resource
+	@Controller
 	public class PerfilController {
 
 		public Download foto(Perfil perfil) {
@@ -37,32 +37,35 @@ Para ativar o suporte a upload é necessário adicionar as bibliotecas commons-u
 
 O primeiro exemplo será baseado na funcionalidade de upload multipart.
 
-	@Resource
+	@Controller
 	public class PerfilController {
 
 		@Inject private final PerfilDao dao;
 		
 		public void atualizaFoto(Perfil perfil, UploadedFile foto) {
-			dao.atribui(foto.getFile(), perfil);
-			foto.getFile().close();
+			try (InputStream input = file.getFile()) {
+				dao.atribui(input, perfil);
+			}
 		}
 	}
 
 <h3>Mais sobre Upload</h3>
 
-O UploadedFile retorna o arquivo como um `InputStream`. Se você quiser copiar para um arquivo no disco facilmente, basta usar a classe `Files` do Guava:
+O UploadedFile retorna o arquivo como um `InputStream`. Se você quiser copiar para um arquivo no disco facilmente, basta usar a classe `Files` do Java 7:
 
 	public void atualizaFoto(Perfil perfil, UploadedFile foto) {
-		File fotoSalva = new File();
-		IOUtils.copyLarge(foto.getFile(), new FileOutputStream(fotoSalva));
-		dao.atribui(fotoSalva, perfil);
+		try (InputStream input = file.getFile()) {
+			File fotoSalva = new File();
+			Files.write(input, fotoSalva);
+			dao.atribui(fotoSalva, perfil);
+		}
 	}
 
 <h3>Sobrescrevendo as configurações de upload</h3>
 
 Você pode alterar as configurações de upload sobrescrevendo a classe `MultipartConfig`. No exemplo abaixo é alterado o tamanho máximo de upload.
 
-	@Component
+	@Specializes
 	@ApplicationScoped
 	public class CustomMultipartConfig extends DefaultMultipartConfig {
 		
