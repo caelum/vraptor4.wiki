@@ -23,24 +23,24 @@ Criando seu próprio converter
 
 Todos os conversores devem implementar a interface Converter do vraptor. A classe concreta definirá o tipo que ela é capaz de converter e será invocada com o valor do parâmetro do request e o tipo alvo.
 
-public interface Converter<T> {
-    T convert(String value, Class<? extends T> type);
-}
+	public interface Converter<T> {
+		T convert(String value, Class<? extends T> type);
+	}
 
 Além disso, seu conversor deve ser anotado com o tipo que seu conversor é capaz de converter, para isso utilize a anotação `@Convert`:
 
-@Convert(Long.class)
-public class LongConverter implements Converter<Long> {
-    // ...
-}
+	@Convert(Long.class)
+	public class LongConverter implements Converter<Long> {
+		// ...
+	}
 
 Por fim, lembre-se de dizer se seu conversor pode ser instanciado em um escopo de `Application`, `Session` ou `Request`, assim como recursos e componentes quaisquer do VRaptor. Por exemplo, um conversor que não requer nenhuma informação do usuário logado pode ser registrado no escopo de `Application` e instanciado uma única vez:
 
-@Convert(Long.class)
-@ApplicationScoped
-public class LongConverter implements Converter<Long> {
-    // ...
-}
+	@Convert(Long.class)
+	@ApplicationScoped
+	public class LongConverter implements Converter<Long> {
+		// ...
+	}
 
 A seguir, a implementação de LongConverter mostra como tudo isso pode ser utilizado de maneira bem simples:
 
@@ -59,4 +59,12 @@ A seguir, a implementação de LongConverter mostra como tudo isso pode ser util
 				throw new ConversionException(new ConversionMessage("is_not_a_valid_integer", value));
 			}
 		}
+	}
+
+Sobrescrevendo o comportamento dos conversores existentes
+
+Você pode sobrescrever qualquer converter já existente no VRaptor. Para isso basta estender a classe, como no exemplo abaixo:
+
+	public class MyLongConverter extends LongConverter {
+		// ---
 	}
