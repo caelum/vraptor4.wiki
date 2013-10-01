@@ -39,3 +39,33 @@ Com o Bean Validator você pode criar anotações com suas validações customiz
 	}
 
 Note no código que é possível injetar qualquer componente gerenciável pelo CDI, que pode ser uma DAO ou qualquer outro componente.
+
+Redirecionando em caso de erro
+
+Quando ocorre um erro de validação, você pode redirecionar o usuário para qualquer outra tela. Abaixo alguns exemplos:
+
+
+	validator.onErrorForwardTo(MusicController.class).list() ==> validator.onErrorUse(logic()).forwardTo(MusicController.class).list();
+	validator.onErrorRedirectTo(MusicController.class).list() ==> validator.onErrorUse(logic()).redirectTo(MusicController.class).list();
+	validator.onErrorUsePageOf(MusicController.class).list() ==> validator.onErrorUse(page()).of(MusicController.class).list();
+	validator.onErrorSendBadRequest() ==> validator.onErrorUse(status()).badRequest(errors);
+
+Além disso, se o redirecionamento é para um método do mesmo controller, podemos usar:
+
+	validator.onErrorForwardTo(this).list() ==> validator.onErrorUse(logic()).forwardTo(this.getClass()).list();
+	validator.onErrorRedirectTo(this).list() ==> validator.onErrorUse(logic()).redirectTo(this.getClass()).list();
+	validator.onErrorUsePageOf(this).list() ==> validator.onErrorUse(page()).of(this.getClass()).list();
+
+Mostrando os erros de validação no JSP
+
+Quando existem erros de validação, o VRaptor coloca um atributo na requisição chamado errors contendo a lista de erros, então você pode mostrá-los na sua JSP de um jeito parecido com:
+
+	<c:forEach var="error" items="${errors}">
+		${error.category} - ${error.message}<br />
+	</c:forEach>
+
+Você também pode buscar por um erro somente de uma determinada categoria:
+
+	<input type="text" name="title" />
+	<span class="error">${errors.asMap().title} // retorna a mensagem para o campo title
+
