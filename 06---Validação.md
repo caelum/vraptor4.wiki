@@ -13,6 +13,7 @@ public void cadastrar(@NotNull @Valid Cliente cliente) {
 	// em caso de erros irá redirecionar para a página de formulário
 	validation.onErrorForwardTo(this).formulario(); 
 }
+```
 
 ###Dependências
 
