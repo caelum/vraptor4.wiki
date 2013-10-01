@@ -1,10 +1,9 @@
-<br>
-
-## Começando um projeto
+### Começando um projeto
 
 Você pode começar seu projeto a partir do `vraptor-blank-project`, que contém as dependências necessárias e a configuração no `web.xml`. Ele pode ser baixado no site de downloads do VRaptor.
 
 Se você quiser usar o Maven, você pode adicionar o artefato do VRaptor como dependência no seu `pom.xml`:
+
 ```xml
 <dependency>
     <groupId>br.com.caelum</groupId>
@@ -12,13 +11,15 @@ Se você quiser usar o Maven, você pode adicionar o artefato do VRaptor como de
     <version>4.0-beta-SNAPSHOT</version> <!--ou a última versão disponível-->
 </dependency>
 ```
-## Um Controller simples
+
+### Um Controller simples
 
 Chamaremos de `Controller` as classes contendo a lógica de negócio do seu sistema. São as classes que alguns frameworks podem vir a chamar de actions ou services, apesar de não significarem exatamente a mesma coisa.
 
 Com o jar ou dependencia do VRaptor em seu projeto, basta criar os seus controllers para receber as requisições e começar a construir seu sistema.
 
 Um controller simples seria:
+
 ```Java
 /*
 * anotando seu controller com @Controller, seus métodos públicos ficarão disponíveis
@@ -88,6 +89,7 @@ public class ClientsController {
     }
 }
 ```
+
 Repare como essa classe está completamente independente da API de `javax.servlet`. O código também está extremamente simples e fácil de ser testado como unidade. O VRaptor já faz várias associações para as URIs como default, por exemplo:
 
 ```
@@ -99,4 +101,4 @@ Repare como essa classe está completamente independente da API de `javax.servle
 
 Mais para a frente veremos como é fácil trocar a URI `/clients/view?id=3` para `/clients/view/3`, deixando a URI mais elegante.
 
-O ClientDao será injetado pelo VRaptor, como também veremos adiante. Você já pode passar para o Guia inicial de 10 minutos.
+O `ClientDao` será injetado pelo VRaptor, como também veremos adiante. Você já pode passar para o Guia inicial de 10 minutos.
