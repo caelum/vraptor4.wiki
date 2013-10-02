@@ -73,11 +73,13 @@ public class LongConverter implements Converter<Long> {
 
 ###Sobrescrevendo o comportamento dos conversores existentes
 
-Você pode sobrescrever qualquer converter já existente no VRaptor. Para isso basta estender a classe anotando-a com `@Specializes`, como no exemplo abaixo:
+Você pode sobrescrever qualquer converter já existente no VRaptor. Para isso basta estender a classe anotando-a com `@Specializes`. Um bom exemplo para isso é sobrescrever o conversor `LocaleBasedBigDecimalConverter` para alterar o formato do valor.
 
 ```java
 @Specializes
-public class MyLongConverter extends LongConverter {
-	// ---
+public class MeuBigDecimalConverter extends LocaleBasedBigDecimalConverter {
+	protected NumberFormat getNumberFormat() {
+		// meu formato
+	}
 }
 ```
