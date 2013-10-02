@@ -232,10 +232,9 @@ Muitas vezes, queremos interceptar todas as requisições (ou uma parte delas) e
 
 ###Carrinho de compras: Componentes na sessão
 
-Se quisermos criar um carrinho de compras no nosso sistema, precisamos de alguma forma manter os itens do carrinho na Sessão do usuário. Para fazer isso, podemos criar um componente que está no escopo de sessão, ou seja, ele vai ser único na sessão do usuário. Para isso, basta criar um componente anotado com `@SessionScoped`:
+Se quisermos criar um carrinho de compras no nosso sistema, precisamos de alguma forma manter os itens do carrinho na sessão do usuário. Para fazer isso, podemos criar um componente que está no escopo de sessão, ou seja, ele vai ser único na sessão do usuário. Para isso, basta criar um componente anotado com `@SessionScoped`:
 
 ```java
-@Component
 @SessionScoped
 public class CarrinhoDeCompras {
     private List<Produto> itens = new ArrayList<Produto>();
@@ -250,17 +249,14 @@ public class CarrinhoDeCompras {
 }
 ```
 
-Como esse carrinho de compras é um componente, podemos recebê-lo no construtor do controller que vai cuidar do carrinho de compras:
+Como esse carrinho de compras é um componente, podemos recebê-lo no controller que vai cuidar do carrinho de compras:
 
 ```java
 @Controller
 public class CarrinhoController {
 
+    @Inject
     private final CarrinhoDeCompras carrinho;
-
-    public CarrinhoController(CarrinhoDeCompras carrinho) {
-        this.carrinho = carrinho;
-    }
 
     public void adiciona(Produto produto) {
         carrinho.adicionaItem(produto);
@@ -310,22 +306,22 @@ public class ProdutosController {
 }
 ```
 
-Note que podemos receber parâmetros nas URIs. Por exemplo, se chamarmos a URI `GET /produtos/5`, o método visualiza será invocado, e o parâmetro produto vai ter o `id` populado com `5`.
+Note que podemos receber parâmetros nas URIs. Por exemplo, se chamarmos a URI `GET /produtos/5`, o método `visualiza` será invocado, e o parâmetro `produto` vai ter o `id` populado com `5`.
 
-Mais informações sobre isso no capítulo de Resources-REST.
+Mais informações sobre isso no capítulo de [Resources-REST](https://github.com/caelum/vraptor4/wiki/03-Controllers-REST).
 
 ###Arquivo de mensagens
 
-Internacionalização (i18n) é um recurso poderoso, e que está presente em quase todos os frameworks Web,  hoje em dia. E não é diferente no VRaptor3. Com i18n podemos fazer com que nossa aplicação suporte várias línguas (francês, português, espanhol, inglês, etc) de uma maneira que não nos cause muito esforço, bastando apenas fazermos a tradução das mensagens da nossa aplicação.
+Internacionalização (i18n) é um recurso poderoso, e que está presente em quase todos os frameworks Web hoje em dia. E não é diferente no VRaptor. Com i18n podemos fazer com que nossa aplicação suporte várias línguas (francês, português, espanhol, inglês etc) de uma maneira que não nos cause muito esforço, bastando apenas fazermos a tradução das mensagens da nossa aplicação.
 
-Para isso, é só criarmos um arquivo chamado `messages.properties` e disponibilizá-lo no classpath da nossa aplicação (WEB-INF/classes). Esse arquivo conterá várias linhas compostas por um conjunto de chave/valor, como por exemplo:
+Para isso, é só criarmos um arquivo chamado `messages.properties` e disponibilizá-lo no classpath da nossa aplicação (`WEB-INF/classes`). Esse arquivo conterá várias linhas compostas por um conjunto de chave/valor, como por exemplo:
 
 ```jsp
 campo.nomeUsuario = Nome de Usuário
 campo.senha = Senha
 ```
 
-Até então está fácil, mas e se quisermos criar esses arquivos para várias línguas, como por exemplo, inglês? Simples, basta criarmos um outro arquivo properties chamado `messages_en.properties`. Repare no sufixo _en no nome do arquivo. Isso indica que quando o usuário acessar sua aplicação em uma máquina configurada com locale em inglês as mensagens desse arquivo serão utilizadas. O conteúdo desse arquivo então ficaria:
+Até então está fácil, mas e se quisermos criar esses arquivos para várias línguas, como por exemplo, inglês? Simples, basta criarmos um outro arquivo properties chamado `messages_en.properties`. Repare no sufixo `_en` no nome do arquivo. Isso indica que quando o usuário acessar sua aplicação em uma máquina configurada com locale em inglês as mensagens desse arquivo serão utilizadas. O conteúdo desse arquivo então ficaria:
 
 ```jsp
 campo.nomeUsuario = Username
