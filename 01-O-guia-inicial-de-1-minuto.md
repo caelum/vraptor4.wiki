@@ -20,9 +20,9 @@ Com o jar ou dependencia do VRaptor em seu projeto, basta criar os seus controll
 
 Um controller simples seria:
 
-```Java
+```java
 /*
-* anotando seu controller com @Controller, seus métodos públicos ficarão disponíveis
+* Anotando seu controller com @Controller, seus métodos públicos ficarão disponíveis
 * para receber requisições web.
 */
 @Controller
@@ -32,9 +32,10 @@ public class ClientsController {
      * Você pode injetar as dependências da sua classe adicionando a anotação @Inject,
      * e o VRaptor com CDI vai se encarregar de criar ou localizar essas dependências 
      * pra você. Outra alternativa é adicionar o @Inject no construtor de sua classe,
-     * para que isso funcione você vai precisar adicionar um construtor default.
+     * para que isso funcione você precisará adicionar também um construtor default.
      */
-    @Inject private ClientDao dao;
+    @Inject
+    private ClientDao dao;
 
     /*
      * Todos os métodos públicos do seu controller estarão acessíveis pela web.
@@ -99,10 +100,10 @@ Repare como essa classe está completamente independente da API de `javax.servle
 /clients/view?id=3  invoca view(3l) e devolve ${client} ao JSP
 ```
 
-Mais para a frente veremos como é fácil trocar a URI `/clients/view?id=3` para `/clients/view/3`, deixando a URI mais elegante.
+Mais para a frente veremos como é fácil trocar a URI `/clients/view?id=3` por `/clients/view/3`, deixando a URI mais amigável e elegante.
 
-O `ClientDao` será injetado pelo VRaptor, como também veremos adiante. Você já pode passar para o Guia inicial de 10 minutos.
+O `ClientDao` será injetado pelo VRaptor, como também veremos adiante. Você já pode passar para o [Guia inicial de 10 minutos](https://github.com/caelum/vraptor4/wiki/02-O-guia-inicial-de-10-minutos).
 
 ###Dúvidas
 
-Se durante a leitura da documentação você tiver dúvidas, procure ajuda no <a href="http://www.guj.com.br/tag/vraptor">GUJ</a> ou acesse nossa <a href="https://groups.google.com/forum/#!forum/caelum-vraptor">lista de discução</a>.
+Se durante a leitura da documentação você tiver dúvidas, procure ajuda no <a href="http://www.guj.com.br/tag/vraptor">GUJ</a> ou acesse nossa <a href="https://groups.google.com/forum/#!forum/caelum-vraptor">lista de discussão</a>.
