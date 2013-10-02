@@ -97,7 +97,7 @@ Você pode também adicionar os listeners `@PostConstruct`, `@PreDestroy` e `@Di
 
 ###Injeção de dependências
 
-O VRaptor utiliza um de seus provedores de injeção de dependências para controlar o que é necessário para instanciar cada um de seus componentes e recursos. Sendo assim, os dois exemplos anteriores permitem que quaisquer um dos seus recursos ou componentes recebam um `ClienteDao` em seu construtor, por exemplo:
+O VRaptor utiliza o CDI para controlar o que é necessário para instanciar cada um de seus componentes e recursos. Sendo assim, os dois exemplos anteriores permitem que quaisquer um dos seus recursos ou componentes recebam um `ClienteDao` em seu construtor, por exemplo:
 
 ```java
 @RequestScoped
@@ -118,7 +118,7 @@ public class ClienteController {
 
 ### Sobrescrevendo componentes
 
-A maioria dos comportamentos e convenções do VRaptor são personalizáveis. E a forma de personalizar é bem fácil: criar um componente que implementa uma das interfaces internas do VRaptor e anotá-las com `@Specilizes". Ao fazer isso, o VRaptor vai usar a implementação personalizada ao invés da padrão.
+A maioria dos comportamentos e convenções do VRaptor são personalizáveis. E a forma de personalizar é bem fácil: criar um componente que implementa uma das interfaces internas do VRaptor e anotá-las com `@Specializes`. Ao fazer isso, o VRaptor vai usar a implementação personalizada ao invés da padrão.
 
 ###Mudando a view renderizada por padrão
 
@@ -150,7 +150,7 @@ public class CustomPathResolver extends DefaultPathResolver {
 }
 ```
 
-Se você precisa mudar mais ainda a convenção basta implementar a interface PathResolver.
+Se você precisa mudar mais ainda a convenção basta implementar a interface `PathResolver`.
 
 ###Mudando a URI padrão
 
@@ -164,7 +164,7 @@ public class MeuRoutesParser extends PathAnnotationRoutesParser {
         return //sua convenção aqui
     }
 
-     protected String defaultUriFor(String controllerName, String methodName) {
+    protected String defaultUriFor(String controllerName, String methodName) {
         return //sua convenção aqui
     }
 }
