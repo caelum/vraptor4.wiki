@@ -93,7 +93,7 @@ public class ProdutosController {
 }
 ```
 
-Podemos instanciar o `ProdutoDao` direto do controller, mas é muito mais interessante aproveitar o gerenciamento de dependências que o VRaptor faz e receber o DAO no construtor. E, para que isso seja possível, basta anotar o DAO com `@RequestScoped` e o VRaptor vai se encarregar de criá-lo e injetá-lo na sua classe:
+Podemos instanciar o `ProdutoDao` direto do controller, porém é muito mais interessante aproveitar o gerenciamento de dependências que o VRaptor faz e receber o DAO. E, para que isso seja possível, basta anotar o DAO com `@RequestScoped`, anotar o atributo `dao` com `@Inject` e o VRaptor vai se encarregar de criá-lo e injetá-lo na sua classe:
 
 ```java
 @RequestScoped
@@ -104,12 +104,8 @@ public class ProdutoDao {
 @Controller
 public class ProdutosController {
 
-    private ProdutoDao dao;
-
     @Inject
-    public ProdutosController(ProdutoDao dao) {
-        this.dao = dao;
-    }
+    private ProdutoDao dao;
 
     public List<Produto> lista() {
         return dao.listaTodos();
