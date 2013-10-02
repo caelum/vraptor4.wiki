@@ -163,25 +163,27 @@ public class ProdutosController {
 }
 ```
 
-Geralmente, depois de adicionar algo no sistema queremos voltar para a sua listagem, ou para o formulário novamente. No nosso caso, queremos voltar pra listagem de produtos ao adicionar um produto novo. Para isso existe um componente do VRaptor: o `Result`. Ele é responsável por adicionar atributos na requisição, e por mudar a view a ser carregada. Se eu quiser uma instância de `Result`, basta recebê-lo no construtor:
+Geralmente, depois de adicionar algo no sistema queremos voltar para a sua listagem, ou para o formulário novamente. No nosso caso, queremos voltar pra listagem de produtos ao adicionar um produto novo. Para isso existe um componente do VRaptor: o `Result`. Ele é responsável por adicionar atributos na requisição, e por mudar a view a ser carregada. Se eu quiser uma instância de `Result`, basta declarar o atributo no controller e anota-lo com `@Inject`:
 
 ```java
 @Controller
 public class ProdutosController {
-    public ProdutosController(ProdutoDao dao, Result result) {
-        this.dao = dao;
-        this.result = result;
-    }
+
+    @Inject
+    private ProdutoDao dao;
+    @Inject
+    private Result result;
+
 }
 ```
 
-E para redirecionar para a listagem basta usar o result:
+E para redirecionar para a listagem basta usar o `result`:
 
 ```java
 result.redirectTo(ProdutosController.class).lista();
 ```
 
-Podemos ler esse código como: Como resultado, redirecione para o método lista do `ProdutosController`. A configuração de redirecionamento é 100% java, sem strings envolvidas! Fica explícito no seu código que o resultado da sua lógica não é o padrão e qual resultado você está usando! Você não precisa ficar se preocupando com arquivos de configuração. Mais ainda, se eu quiser mudar o nome do método lista, eu não preciso ficar rodando o sistema inteiro procurando onde estão redirecionando pra esse método, basta usar o refactor do eclipse, por exemplo, e tudo continua funcionando!
+Podemos ler esse código como: Como resultado, redirecione para o método `lista` do `ProdutosController`. A configuração de redirecionamento é 100% java, sem strings envolvidas! Fica explícito no seu código que o resultado da sua lógica não é o padrão e qual resultado você está usando! Você não precisa ficar se preocupando com arquivos de configuração. Mais ainda, se eu quiser mudar o nome do método `lista`, eu não preciso ficar rodando o sistema inteiro procurando onde estão redirecionando pra esse método, basta usar o refactor do eclipse, por exemplo, e tudo continua funcionando!
 
 Então nosso método adiciona ficaria:
 
@@ -192,40 +194,37 @@ public void adiciona(Produto produto) {
 }
 ```
 
-Veja mais informações sobre o `Result` no capítulo Views e Ajax.
+Veja mais informações sobre o `Result` no capítulo [Views e Ajax](https://github.com/caelum/vraptor4/wiki/08-Trabalhando-com-a-View).
 
 ###Validação
 
 INFO DA NOVA VALIDAÇÂO
 
-Veja mais informações sobre o Validator no capítulo de Validações.
+Veja mais informações sobre o `Validator` no capítulo de [Validações](https://github.com/caelum/vraptor4/wiki/06---Valida%C3%A7%C3%A3o).
 
 Com o que foi visto até agora, você já consegue fazer 90% da sua aplicação! As próximas sessões desse tutorial mostram a solução para alguns problemas frequentes que estão nos outros 10% da sua aplicação.
 
 ###Usando o Hibernate para guardar os Produtos
 
-Agora vamos fazer uma implementação de verdade do `ProdutoDao`, usando o Hibernate para persistir os produtos. Para isso, nosso `ProdutoDao` precisa de uma `Session`. Como o VRaptor usa injeção de dependências, basta receber uma `Session` no construtor.
+Agora vamos fazer uma implementação de verdade do `ProdutoDao`, usando o JPA para persistir os produtos. Para isso, nosso `ProdutoDao` precisa de um `EntityManager`. Como o VRaptor usa injeção de dependências, basta declarar um atributo do tipo `EntityManager` e anota-lo com `@Inject`.
 
 ```java
 @Component
 public class ProdutoDao {
 
-    private Session session;
-
-    public ProdutoDao(Session session) {
-        this.session = session;
-    }
+    @Inject
+    private EntityManager manager;
 
     public void adiciona(Produto produto) {
-        session.save(produto);
+        manager.persist(produto);
     }
     //...
 }
 ```
 
-O VRaptor precisa saber como criar essa `Session`, e eu não posso simplesmente colocar um `@RequestScoped` na `Session` pois é uma classe do Hibernate. Para isso existe precisamos criar um `@Produces`.
+O VRaptor precisa saber como criar esse `EntityManager`, e eu não posso simplesmente colocar um `@RequestScoped` na `EntityManager` pois é uma classe da JPA. Para isso existe precisamos criar um `@Produces`.
 
-Veja mais informações de como fazer isso no capítulo de Componentes. Você pode, ainda, usar o plugin para Hibernate já existe para o VRaptor. Veja mais sobre isso no capítulo de Plugins.
+Veja mais informações de como fazer isso no capítulo de [Componentes](https://github.com/caelum/vraptor4/wiki/04-Componentes). Você pode, ainda, usar o plugin para Hibernate já existe para o VRaptor. Veja mais sobre isso no capítulo de Plugins.
 
 ###Controlando transações: Interceptors
 
