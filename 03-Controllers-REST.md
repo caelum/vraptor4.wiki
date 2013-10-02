@@ -1,11 +1,11 @@
 ###O que são Resources?
 
-Controller são o que poderíamos pensar como recursos a serem disponibilizados para acesso pelos nossos clientes. No caso de uma aplicação Web baseada no VRaptor, um recurso deve ser anotado com a anotação @Controller. Assim que o programador insere tal anotação em seu código, todos os métodos públicos desse recurso se tornam acessíveis através de chamadas do tipo GET a URIs específicas.
+Controller são o que poderíamos pensar como recursos a serem disponibilizados para acesso pelos nossos clientes. No caso de uma aplicação Web baseada no VRaptor, um recurso deve ser anotado com a anotação `@Controller`. Assim que o programador insere tal anotação em seu código, todos os métodos públicos desse recurso se tornam acessíveis através de chamadas do tipo GET ou POST a URIs específicas.
 
 O exemplo a seguir mostra um recurso chamado `ClienteController` que possui métodos para diversas funcionalidades ligadas a um cliente. Simplesmente criar essa classe e os métodos faz com que as URLs `/cliente/adiciona`, `/cliente/lista`, `/cliente/visualiza`, `/cliente/remove` e `/cliente/atualiza` sejam disponibilizadas, cada uma invocando o respectivo método em sua classe.
 
 ```java
-@Resource
+@Controller
 public class ClienteController {
 
   public void adiciona(Cliente cliente) {
@@ -67,14 +67,14 @@ O VRaptor tira proveito do framework <a href="http://paranamer.codehaus.org">Par
 
 ###Escopos
 
-Por vezes você deseja compartilhar um componente entre todos os usuários, entre todas as requisições de um mesmo usuário ou a cada requisição de um usuário. Para definir em que escopo o seu componente vive, basta utilizar as anotações `@ApplicationScoped`, `@SessionScopedv e `@RequestScoped`. Caso nenhuma anotação seja utilizada, o VRaptor assume que seu componente ficará no escopo de request, isto é, você terá um novo componente a cada nova requisição.
+Por vezes você deseja compartilhar um componente entre todos os usuários, entre todas as requisições de um mesmo usuário ou a cada requisição de um usuário. Para definir em que escopo o seu componente vive, basta utilizar as anotações `@ApplicationScoped`, `@SessionScoped`, `@RequestScoped`, `@Dependent` e `@Conversation`. Caso nenhuma anotação seja utilizada, o VRaptor assume que seu componente ficará no escopo de request, isto é, você terá um novo componente a cada nova requisição.
 
 ###@Path
 
 A anotação `@Path` permite que você customize as URIs de acesso a seus métodos. O uso básico dessa anotação é feito por meio de uma URI fixa. O exemplo a seguir mostra a customização de uma URI para um método, que somente receberá requisições do tipo POST na URI `/cliente`:
 
 ```java
-@Resource
+@Controller
 public class ClienteController {
 
   @Path("/cliente")
@@ -87,7 +87,7 @@ public class ClienteController {
 Se você anotar o `ClienteController` com `@Path`, o valor especificado vai ser usado como prefixo para todas as URIs desse controller:
 
 ```java
-@Resource
+@Controller
 @Path("/clientes")
 public class ClienteController {
     //URI: /clientes/lista
@@ -109,7 +109,7 @@ O ideal é definir uma URI específica para diversos métodos HTTP diferentes, c
 Para atingir esse objetivo, utilizamos as anotações `@Get`, `@Post`, `@Delete`, etc que também permitem configurar uma URI diferente da URI padrão, da mesma forma que a anotação `@Path`. O exemplo a seguir altera os padrões de URI do `ClienteController` para utilizar duas URIs distintas, com diversos métodos HTTP:
 
 ```java
-@Resource
+@Controller
 public class ClienteController {
 
   @Post("/cliente")
@@ -194,7 +194,7 @@ Suponha o exemplo de um controle de clientes onde meu identificador único (chav
 Dessa maneira, criamos URIs únicas para identificar recursos diferentes do nosso sistema. Veja o exemplo:
 
 ```java
-@Resource
+@Controller
 public class ClienteController {
 
   @Get
@@ -208,7 +208,7 @@ public class ClienteController {
 Você pode ir além e setar diversos parâmetros pela URI:
 
 ```java
-@Resource
+@Controller
 public class ClienteController {
 
   @Get
@@ -225,7 +225,7 @@ public class ClienteController {
 Você pode setar mais de um path para a mesma lógica fazendo:
 
 ```java
-@Resource
+@Controller
 public class ClienteController {
 
   @Path({"/cliente/{cliente.id}/visualiza/{secao}", "/cliente/{cliente.id}/visualiza/"})
@@ -241,7 +241,7 @@ public class ClienteController {
 Você também pode utilizar o `*` como método de seleção para a sua URI. O exemplo a seguir ignora qualquer coisa após a palavra `foto/` :
 
 ```java
-@Resource
+@Controller
 public class ClienteController {
 
   @Get
@@ -256,7 +256,7 @@ public class ClienteController {
 E agora o mesmo código, mas utilizado para baixar uma foto específica de um cliente:
 
 ```java
-@Resource
+@Controller
 public class ClienteController {
 
   @Get
@@ -271,7 +271,7 @@ public class ClienteController {
 Por vezes você deseja que o parâmetro a ser setado inclua também `/s`. Para isso você deve utilizar o padrão `{...*}`:
 
 ```java
-@Resource
+@Controller
 public class ClienteController {
 
   @Get
@@ -288,7 +288,7 @@ public class ClienteController {
 É possível que algumas das nossas URIs possam ser tratada por mais de um método da classe:
 
 ```java
-@Resource
+@Controller
 public class PostController {
 
   @Get
@@ -306,7 +306,7 @@ A URI `/post/atual` pode ser tratada tanto pelo método mostra, quanto pelo atua
 Para fazer isso, podemos definir prioridades para os `@Paths`, assim o VRaptor vai testar primeiro os paths com maior prioridade, ou seja, valor menor de prioridade:
 
 ```java
-@Resource
+@Controller
 public class PostController {
 
   @Get
