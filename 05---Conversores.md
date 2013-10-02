@@ -57,7 +57,7 @@ A seguir, a implementação de `LongConverter` mostra como tudo isso pode ser ut
 @ApplicationScoped
 public class LongConverter implements Converter<Long> {
 
-	public Long convert(String value, Class<? extends Long> type, ResourceBundle bundle) {
+	public Long convert(String value, Class<? extends Long> type) {
 		if (isNullOrEmpty(value)) {
 			return null;
 		}
