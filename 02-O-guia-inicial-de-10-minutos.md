@@ -1,6 +1,6 @@
 ###Começando o projeto: uma loja virtual
 
-Vamos começar baixando o `vraptor-blank-project` no site do VRaptor. Esse blank-project já possui os JARs no WEB-INF/lib necessários para começar a desenvolver no VRaptor. Não é necessária nenhuma configuração adicional.
+Vamos começar baixando o `vraptor-blank-project` no <a href="https://code.google.com/p/vraptor4/downloads/list">site de downloads</a> do VRaptor. Esse blank-project já possui os JARs no WEB-INF/lib necessários para começar a desenvolver no VRaptor. Não é necessária nenhuma configuração adicional.
 
 Você pode facilmente importar esse projeto no Eclipse, e rodá-lo clicando com o botão da direita e escolhendo `Run as / Run on server`. Escolha então um servlet container e então acesse <a href="http://localhost:8080/vraptor-blank-project/">http://localhost:8080/vraptor-blank-project/</a>.
 Você pode escolher, nas propriedades do projetor, dentro de Web Project Settings, o nome do contexto para algo melhor, como onlinestore. Agora, se você rodar esse exemplo deve ser possível acessar <a href="http://localhost:8080/onlinestore">http://localhost:8080/onlinestore</a> e ver <strong>It works!</strong> no navegador.
