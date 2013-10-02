@@ -27,7 +27,13 @@ public class ClienteDao {
 }
 ```
 
-Todos os componentes do VRaptor são gerenciados pelo CDI (Context Dependency Injection) do Java EE 7. Desta forma todas as funcionalidades presentes no CDI estão presentes no VRaptor. Saiba mais <a href="http://blog.caelum.com.br/use-cdi-no-seu-proximo-projeto-java/">aqui</a> e <a href="http://docs.oracle.com/javaee/7/tutorial/doc/cdi-basic.htm">aqui</a>.
+Todos os componentes do VRaptor são gerenciados pelo CDI (Context Dependency Injection) do Java EE 7. Desta forma todas as funcionalidades presentes no CDI estão presentes no VRaptor. 
+
+Nos links abaixo você pode obter mais informações sobre o CDI:
+
+* <a href="http://blog.caelum.com.br/use-cdi-no-seu-proximo-projeto-java/">Use CDI no seu próximo projeto Java</a>
+* <a href="http://blog.caelum.com.br/customizando-a-producao-de-dependencias-no-cdi/">Customizando a produção de dependências no CDI</a>
+* <a href="http://blog.caelum.com.br/4-recursos-novos-do-cdi-1-1/">4 recursos novos do CDI 1.1</a>
 
 ###Escopos
 
