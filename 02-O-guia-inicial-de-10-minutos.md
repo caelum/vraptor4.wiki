@@ -204,7 +204,7 @@ Veja mais informações sobre o `Validator` no capítulo de [Validações](https
 
 Com o que foi visto até agora, você já consegue fazer 90% da sua aplicação! As próximas sessões desse tutorial mostram a solução para alguns problemas frequentes que estão nos outros 10% da sua aplicação.
 
-###Usando o Hibernate para guardar os Produtos
+###Usando o JPA/Hibernate para guardar os Produtos
 
 Agora vamos fazer uma implementação de verdade do `ProdutoDao`, usando o JPA para persistir os produtos. Para isso, nosso `ProdutoDao` precisa de um `EntityManager`. Como o VRaptor usa injeção de dependências, basta declarar um atributo do tipo `EntityManager` e anota-lo com `@Inject`.
 
