@@ -7,7 +7,7 @@ Você pode escolher, nas propriedades do projetor, dentro de Web Project Setting
 
 ###Um cadastro de produtos
 
-Para começar o sistema, vamos começar com cadastro de produtos. Precisamos de uma classe que vai representar o produto, e vamos usá-la para guardar produtos no banco, usando o Hibernate:
+Para começar o sistema, vamos começar com cadastro de produtos. Precisamos de uma classe que vai representar o produto, e vamos usá-la para guardar produtos no banco, usando o JPA/Hibernate:
 
 ```java
 @Entity
@@ -50,9 +50,9 @@ public class ProdutosController {
 }
 ```
 
-O VRaptor automaticamente redirecionará todas as requisições à URI `/produtos/lista` para esse método. Ou seja, a convenção para a criação de URIs é `/<nome_do_controller>/<nome_do_metodo`. Ao terminar a execução do método, o VRaptor fará o dispatch da requisição para o JSP `/WEB-INF/jsp/produtos/lista.jsp`. Ou seja, a convenção para a view padrão é `/WEB-INF/jsp/<nome_do_controller>/<nome_do_metodo>.jsp`. 
+O VRaptor automaticamente redirecionará todas as requisições à URI `/produtos/lista` para esse método. Ou seja, a convenção para a criação de URIs é `/<nome_do_controller>/<nome_do_metodo>`. Ao terminar a execução do método, o VRaptor fará o dispatch da requisição para o JSP `/WEB-INF/jsp/produtos/lista.jsp`. Ou seja, a convenção para a view padrão é `/WEB-INF/jsp/<nome_do_controller>/<nome_do_metodo>.jsp`. 
 
-O método lista retorna uma lista de produtos, mas como acessá-la no JSP? No VRaptor, o retorno do método é exportado para a JSP por meio de atributos da requisição. No caso do método lista, vai existir um atributo chamado `produtoList` contendo a lista retornada:
+O método `lista` retorna uma lista de produtos, mas como acessá-la no JSP? No VRaptor, o retorno do método é exportado para a JSP por meio de atributos da requisição. No caso do método lista, vai existir um atributo chamado `produtoList` contendo a lista retornada:
 
 ```jsp
 <ul>
@@ -62,9 +62,9 @@ O método lista retorna uma lista de produtos, mas como acessá-la no JSP? No VR
 </ul>
 ```
 
-A convenção para o nome dos atributos exportados é bastante intuitiva: se for uma collection, como o caso do método acima, o atributo será `<tipoDaCollection>List`, `produtoList` no caso; se for uma classe qualquer vai ser o nome da classe com a primeira letra minúscula. Se o método retorna Produto, o atributo exportado será produto. Veremos em outro capítulo que podemos expor mais de um objeto sem usar o retorno, e sim por meio do `Result`, onde podemos dar nome à variável exposta.
+A convenção para o nome dos atributos exportados é bastante intuitiva: se for uma collection, como o caso do método acima, o atributo será `<tipoDaCollection>List`, `produtoList` no caso; se for uma classe qualquer vai ser o nome da classe com a primeira letra minúscula. Se o método retorna `Produto`, o atributo exportado será `produto`. Veremos em outro capítulo que podemos expor mais de um objeto sem usar o retorno, por meio do `Result`, onde podemos dar nome à variável exposta.
 
-###Criando o ProdutoDao: injeção de Dependências
+###Criando o ProdutoDao: Injeção de Dependências (DI)
 
 O VRaptor usa fortemente o conceito de Injeção de Dependências e Inversão de Controle. A ideia é que você não precisa criar ou buscar as dependências da sua classe, você simplesmente as recebe e o VRaptor se encarrega de criá-las pra você. Estamos retornando uma lista vazia no nosso método lista. Seria muito mais interessante retornar uma lista de verdade, por exemplo todas os produtos cadastrados no sistema. Para isso vamos criar um DAO de produtos, para fazer a listagem:
 
