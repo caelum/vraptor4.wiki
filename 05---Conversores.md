@@ -52,7 +52,7 @@ public class LongConverter implements Converter<Long> {
 
 A seguir, a implementação de `LongConverter` mostra como tudo isso pode ser utilizado de maneira bem simples:
 
-```
+```java
 @Convert(Long.class)
 @ApplicationScoped
 public class LongConverter implements Converter<Long> {
