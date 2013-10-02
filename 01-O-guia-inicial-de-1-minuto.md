@@ -102,3 +102,7 @@ Repare como essa classe está completamente independente da API de `javax.servle
 Mais para a frente veremos como é fácil trocar a URI `/clients/view?id=3` para `/clients/view/3`, deixando a URI mais elegante.
 
 O `ClientDao` será injetado pelo VRaptor, como também veremos adiante. Você já pode passar para o Guia inicial de 10 minutos.
+
+###Dúvidas
+
+Se durante a leitura da documentação você tiver dúvidas, procure ajuda no <a href="http://www.guj.com.br/tag/vraptor">GUJ</a> ou acesse nossa <a href="https://groups.google.com/forum/#!forum/caelum-vraptor">lista de discução</a>.
