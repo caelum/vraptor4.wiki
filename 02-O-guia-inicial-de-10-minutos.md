@@ -200,36 +200,7 @@ Veja mais informações sobre o `Result` no capítulo Views e Ajax.
 
 ###Validação
 
-Não faz muito sentido adicionar um produto sem nome no sistema, nem um produto com preço negativo. Antes de adicionar o produto, precisamos verificar se é um produto válido, com nome e preço positivo, e caso não seja válido voltamos para o formulário com mensagens de erro. Para fazermos isso, podemos usar um componente do VRaptor chamado Validator. Você pode recebê-lo no construtor do seu Controller, e usá-lo da seguinte maneira:
-
-```java
-@Controller
-public class ProdutosController {
-    public ProdutosController(ProdutoDao dao, Result result, Validator validator) {
-        //...
-        this.validator = validator;
-    }
-
-    public void adiciona(Produto produto) {
-        validator.checking(new Validations() { {
-            that(!produto.getNome().isEmpty(), "produto.nome", "nome.vazio");
-            that(produto.getPreco() > 0, "produto.preco", "preco.invalido");
-        } });
-        validator.onErrorUsePageOf(ProdutosController.class).form();
-
-        dao.adiciona(produto);
-        result.redirectTo(ProdutosController.class).lista();
-    }
-}
-```
-
-Podemos ler as validações da seguinte maneira: Valide que o nome do produto não é vazio e que o preço do produto é maior que zero. Se acontecer um erro, use como resultado a página do form do ProdutosController. Ou seja, se por exemplo o nome do produto for vazio, vai ser adicionada a mensagem de erro para o campo `produto.nome`, com a mensagem `nome.vazio` internacionalizada. Se acontecer algum erro, o sistema vai voltar pra página do formulário, com os campos preenchidos e com mensagens de erro que podem ser acessadas da seguinte maneira:
-
-```jsp
-<c:forEach var="error" items="${errors}">
-    ${error.category}  ${error.message}<br />
-</c:forEach>
-```
+INFO DA NOVA VALIDAÇÂO
 
 Veja mais informações sobre o Validator no capítulo de Validações.
 
