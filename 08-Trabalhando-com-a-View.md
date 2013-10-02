@@ -61,7 +61,7 @@ Desse jeito, a lógica irá renderizar a view `/WEB-INF/freemarker/clients/list.
 
 ###View
 
-Se você quiser mudar a view de alguma lógica específica, você pode usar o objeto Result:
+Se você quiser mudar a view de alguma lógica específica, você pode usar o objeto `Result`:
 
 ```java
 @Controller
@@ -73,7 +73,7 @@ public class ClientsController {
 
     public void save(Client client) {
         //...
-        this.result.use(Results.logic()).redirectTo(ClientsController.class).list();
+        result.use(Results.logic()).redirectTo(ClientsController.class).list();
     }
 }
 ```
@@ -121,7 +121,7 @@ No caso do forward, um exemplo de uso é quando você possui uma validação e e
 
 ###Escopo Flash automático
 
-Se você adicionar objetos no Result e fizer um Redirect, esses objetos estarão disponíveis na próxima requisição.
+Se você adicionar objetos no `Result` e fizer um Redirect, esses objetos estarão disponíveis na próxima requisição.
 
 ```java
 public void adiciona(Cliente cliente) {
@@ -353,4 +353,49 @@ Se você quiser serializar um objeto em JSON sem dar nomes a eles, pode fazer is
 ```java
 result.use(json()).from(carro).serialize(); //=> {'carro': {'cor': 'azul'}}
 result.use(json()).withoutRoot().from(carro).serialize(); //=> {'cor': 'azul'}
+```
+
+### Criando links na view com o linkTo
+
+LinkTo é uma funcionalidade que permite você criar links nas páginas JSP sem precisar escrever o link, mas sim indicando a classe do controller, e o método.
+
+Para o seguinte controller:
+
+```java
+public class ClientController {
+    @Path("/client/list")
+    public void list() {
+        // alguma lógica aqui
+    }
+
+    @Path("/client/{id}")
+    public void show(Long id) {
+        // alguma lógica aqui
+    }
+}
+```
+
+Para chamar os métodos `list` e `show` respectivamente, teriamos que escrever no JSP:
+
+```jsp
+<a href="/client/list">listar clientes</a>
+<a href="/client/1">ver cliente 1</a>
+```
+
+Usando a funcionalidade do linkTo, podemos simplicar a chamada para o método `list`:
+
+```jsp
+<a href="${linkTo[ClientController].list()}">listar clientes</a>
+```
+
+Como o método não possui parâmetros, você também pode omitir os parênteses. E para chamar o métod `show` podemos fazer a chamada desta forma:
+
+```jsp
+<a href="${linkTo[ClientController].show(1)}">ver cliente 1</a>
+```
+
+Ao invés do parâmetro fixo, você pode passar variáveis do JSTL, como por exemplo:
+
+```jsp
+<a href="${linkTo[ClientController].show(client.id)}">ver cliente ${client.name}</a>
 ```
