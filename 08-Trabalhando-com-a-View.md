@@ -388,7 +388,12 @@ Usando a funcionalidade do linkTo, podemos simplicar a chamada para o método `l
 <a href="${linkTo[ClientController].list()}">listar clientes</a>
 ```
 
-Como o método não possui parâmetros, você também pode omitir os parênteses. E para chamar o métod `show` podemos fazer a chamada desta forma:
+Como o método não possui parâmetros, você também pode omitir os parênteses. 
+```jsp
+<a href="${linkTo[ClientController].list}">listar clientes</a>
+```
+
+Para chamar o método `show`, podemos fazer a chamada desta forma:
 
 ```jsp
 <a href="${linkTo[ClientController].show(1)}">ver cliente 1</a>
