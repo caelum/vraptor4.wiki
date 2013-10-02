@@ -31,7 +31,7 @@ public class ProdutosController {
 }
 ```
 
-A classe ProdutosController vai expor URIs para serem acessadas via web, ou seja, vai expor recursos da sua aplicação. E, para indicar isso, você precisa anotá-la com com @Controller:
+A classe `ProdutosController` vai expor URIs para serem acessadas via web, ou seja, vai expor recursos da sua aplicação. E, para indicar isso, você precisa anotá-la com com `@Controller`:
 
 ```java
 @Controller
@@ -93,7 +93,7 @@ public class ProdutosController {
 }
 ```
 
-Podemos instanciar o `ProdutoDao` direto do controller, mas é muito mais interessante aproveitar o gerenciamento de dependências que o VRaptor faz e receber o DAO no construtor! E, para que isso seja possível, basta anotar o DAO com @RequestScope e o VRaptor vai se encarregar de criá-lo e injetá-lo na sua classe:
+Podemos instanciar o `ProdutoDao` direto do controller, mas é muito mais interessante aproveitar o gerenciamento de dependências que o VRaptor faz e receber o DAO no construtor. E, para que isso seja possível, basta anotar o DAO com `@RequestScope` e o VRaptor vai se encarregar de criá-lo e injetá-lo na sua classe:
 
 ```java
 @RequestScope
@@ -131,7 +131,7 @@ public class ProdutosController {
 }
 ```
 
-Podemos acessar o formulário, que estará em `/WEB-INF/jsp/produtos/form.jsp`, pela URI /produtos/form:
+Podemos acessar o formulário, que estará em `/WEB-INF/jsp/produtos/form.jsp`, pela URI `/produtos/form`:
 
 ```jsp
 <form action="<c:url value='/produtos/adiciona'/>">
@@ -153,7 +153,8 @@ public class ProdutosController {
 }
 ```
 
-Repare nos nomes dos nossos inputs: `produto.nome`, `produto.descricao` e `produto.preco`. Se recebermos um Produto no método adiciona com o nome `produto`, o VRaptor vai popular os seus campos `nome`, `descricao` e `preco`, usando os seus setters no `Produto`, com os valores digitados nos inputs. Inclusive o campo preco, vai ser convertido para `Double` antes de ser setado no produto. Veja mais sobre isso no capítulo de converters.
+Repare nos nomes dos nossos inputs: `produto.nome`, `produto.descricao` e `produto.preco`. Se recebermos um `Produto` no método adiciona com o nome `produto`, o VRaptor vai popular os seus campos `nome`, `descricao` e `preco`, usando os seus setters no `Produto`, com os valores digitados nos inputs. Inclusive o campo preco, vai ser convertido para `Double` antes de ser setado no produto. Veja mais sobre isso no capítulo de converters.
+
 Então, usando os nomes corretamente nos inputs do form, basta criar seu método adiciona:
 
 ```java
@@ -184,7 +185,7 @@ E para redirecionar para a listagem basta usar o result:
 result.redirectTo(ProdutosController.class).lista();
 ```
 
-Podemos ler esse código como: Como resultado, redirecione para o método lista do `ProdutosController`. A configuração de redirecionamento é 100% java, sem strings envolvidas! Fica explícito no seu código que o resultado da sua lógica não é o padrão e qual resultado você está usando! Você não precisa ficar se preocupando com arquivos de configuração! Mais ainda, se eu quiser mudar o nome do método lista, eu não preciso ficar rodando o sistema inteiro procurando onde estão redirecionando pra esse método, basta usar o refactor do eclipse, por exemplo, e tudo continua funcionando!
+Podemos ler esse código como: Como resultado, redirecione para o método lista do `ProdutosController`. A configuração de redirecionamento é 100% java, sem strings envolvidas! Fica explícito no seu código que o resultado da sua lógica não é o padrão e qual resultado você está usando! Você não precisa ficar se preocupando com arquivos de configuração. Mais ainda, se eu quiser mudar o nome do método lista, eu não preciso ficar rodando o sistema inteiro procurando onde estão redirecionando pra esse método, basta usar o refactor do eclipse, por exemplo, e tudo continua funcionando!
 
 Então nosso método adiciona ficaria:
 
@@ -236,7 +237,7 @@ Com o que foi visto até agora, você já consegue fazer 90% da sua aplicação!
 
 ###Usando o Hibernate para guardar os Produtos
 
-Agora vamos fazer uma implementação de verdade do `ProdutoDao`, usando o Hibernate para persistir os produtos. Para isso, nosso `ProdutoDao` precisa de uma `Session`. Como o VRaptor usa injeção de dependências, basta receber uma `Session` no construtor!
+Agora vamos fazer uma implementação de verdade do `ProdutoDao`, usando o Hibernate para persistir os produtos. Para isso, nosso `ProdutoDao` precisa de uma `Session`. Como o VRaptor usa injeção de dependências, basta receber uma `Session` no construtor.
 
 ```java
 @Component
@@ -255,15 +256,13 @@ public class ProdutoDao {
 }
 ```
 
-O VRaptor precisa saber como criar essa Session, e eu não posso simplesmente colocar um @Component na Session pois é uma classe do Hibernate! Para isso existe a interface ComponentFactory, que você pode usar pra criar uma Session.
+O VRaptor precisa saber como criar essa `Session`, e eu não posso simplesmente colocar um `@RequestScoped` na `Session` pois é uma classe do Hibernate. Para isso existe precisamos criar um `@Produces`.
 
-Veja mais informações de como fazer ComponentFactories no capítulo de Componentes. Você pode, ainda, usar os ComponentFactories que já estão disponíveis para isso no VRaptor, como mostra o capítulo de Utils.
+Veja mais informações de como fazer isso no capítulo de Componentes. Você pode, ainda, usar o plugin para Hibernate já existe para o VRaptor. Veja mais sobre isso no capítulo de Plugins.
 
 ###Controlando transações: Interceptors
 
-Muitas vezes, queremos interceptar todas as requisições (ou uma parte delas) e executar alguma lógica, como acontece com o controle de transações. Para isso, existem os Interceptors no VRaptor.
-
-Saiba mais sobre eles no capítulo de Interceptors. Existe um TransactionInterceptor já implementado no VRaptor, saiba como usá-lo no capítulo de Utils.
+Muitas vezes, queremos interceptar todas as requisições (ou uma parte delas) e executar alguma lógica, como acontece com o controle de transações. Para isso, existem os Interceptors no VRaptor. Saiba mais sobre eles no capítulo de Interceptors.
 
 ###Carrinho de compras: Componentes na sessão
 
@@ -313,12 +312,12 @@ Além do escopo de sessão existe o escopo de Aplicação com a anotação `@App
 
 Seguindo a idéia REST de que URIs devem identificar recursos na rede para então podermos fazer valer as diversas vantagens estruturais que o protocolo HTTP nos proporciona, note o quão simples fica mapear os diversos métodos HTTP para a mesma URI, e com isso invocar diferentes métodos. Por exemplo, queremos usar as seguintes URIs para o cadastro de produtos:
 
-{% highlight jsp%}
-	GET /produtos - lista todos os produtos
-	POST /produtos - adiciona um produto
-	GET /produtos/{id} - visualiza o produto com o id passado
-	PUT /produtos/{id} - atualiza as informações do produto com o id passado
-	DELETE /produtos/{id} - remove o produto com o id passado
+```jsp
+    GET /produtos - lista todos os produtos
+    POST /produtos - adiciona um produto
+    GET /produtos/{id} - visualiza o produto com o id passado
+    PUT /produtos/{id} - atualiza as informações do produto com o id passado
+    DELETE /produtos/{id} - remove o produto com o id passado
 ```
 
 Para criar esse comportamento REST no VRaptor, podemos usar as anotações `@Path` - que muda qual é a URI que vai acessar o determinado método, e as anotações com os nomes dos métodos HTTP `@Get`, `@Post`, `@Delete`, `@Put`, que indicam que o método anotado só pode ser acessado se a requisição estiver com o método HTTP indicado. Então, uma versão REST do nosso `ProdutosController` seria:
