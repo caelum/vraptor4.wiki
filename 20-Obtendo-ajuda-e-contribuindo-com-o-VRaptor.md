@@ -22,4 +22,4 @@ Contribuições de funcionalidades como segurança, paginação, multitenant, e 
 
 ###Montando o ambiente 
 
-Todos os módulos do VRaptor usam o <a href="https://maven.apache.org/">Apache Maven</a>, que possui plugins para as principais IDEs: <a href="https://maven.apache.org/plugins/maven-eclipse-plugin/">Eclipse</a>, <a href="http://wiki.netbeans.org/Maven">Netbeans</a> e <a href="https://maven.apache.org/plugins/maven-idea-plugin/">IDEA</a>. No Eclipse, por exemplo, basta você usar o comando mvn eclipse:eclipse para montar os arquivos de configuração do projeto automaticamente.
+Todos os módulos do VRaptor usam o <a href="https://maven.apache.org/">Apache Maven</a>, que possui suporte nas principais IDEs. Basta importar o projeto como um Projeto Maven.
