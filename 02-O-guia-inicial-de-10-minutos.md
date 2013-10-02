@@ -224,11 +224,11 @@ public class ProdutoDao {
 
 O VRaptor precisa saber como criar esse `EntityManager`, e eu não posso simplesmente colocar um `@RequestScoped` na `EntityManager` pois é uma classe da JPA. Para isso existe precisamos criar um `@Produces`.
 
-Veja mais informações de como fazer isso no capítulo de [Componentes](https://github.com/caelum/vraptor4/wiki/04-Componentes). Você pode, ainda, usar o plugin para Hibernate já existe para o VRaptor. Veja mais sobre isso no capítulo de Plugins.
+Veja mais informações de como fazer isso no capítulo de [Componentes](https://github.com/caelum/vraptor4/wiki/04-Componentes). Você pode, ainda, usar o plugin para JPA que já existe para o VRaptor. Veja mais sobre isso no capítulo de [Plugins](https://github.com/caelum/vraptor4/wiki/14-Plugins).
 
 ###Controlando transações: Interceptors
 
-Muitas vezes, queremos interceptar todas as requisições (ou uma parte delas) e executar alguma lógica, como acontece com o controle de transações. Para isso, existem os Interceptors no VRaptor. Saiba mais sobre eles no capítulo de Interceptors.
+Muitas vezes, queremos interceptar todas as requisições (ou uma parte delas) e executar alguma lógica, como acontece com o controle de transações. Para isso, existem os Interceptors no VRaptor. Saiba mais sobre eles no capítulo de [Interceptors](https://github.com/caelum/vraptor4/wiki/07--interceptadores-(todo)).
 
 ###Carrinho de compras: Componentes na sessão
 
