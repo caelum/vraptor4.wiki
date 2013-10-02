@@ -66,7 +66,7 @@ A convenção para o nome dos atributos exportados é bastante intuitiva: se for
 
 ###Criando o ProdutoDao: Injeção de Dependências (DI)
 
-O VRaptor usa fortemente o conceito de Injeção de Dependências e Inversão de Controle. A ideia é que você não precisa criar ou buscar as dependências da sua classe, você simplesmente as recebe e o VRaptor se encarrega de criá-las pra você. Estamos retornando uma lista vazia no nosso método lista. Seria muito mais interessante retornar uma lista de verdade, por exemplo todas os produtos cadastrados no sistema. Para isso vamos criar um DAO de produtos, para fazer a listagem:
+O VRaptor usa fortemente o conceito de Injeção de Dependências (DI) e Inversão de Controle (IoC). A ideia é que você não precise criar ou buscar as dependências da sua classe, você simplesmente as recebe e o VRaptor se encarrega de criá-las pra você. Estamos retornando uma lista vazia no nosso método `lista`. Seria muito mais interessante retornar uma lista de verdade, por exemplo todas os produtos cadastrados no sistema. Para isso vamos criar um DAO de produtos, para fazer a listagem:
 
 ```java
 public class ProdutoDao {
@@ -78,7 +78,7 @@ public class ProdutoDao {
 }
 ```
 
-E no nosso ProdutosController podemos usar o dao pra fazer a listagem de produtos:
+E no nosso `ProdutosController` podemos usar o dao pra fazer a listagem de produtos:
 
 ```java
 @Controller
@@ -93,10 +93,10 @@ public class ProdutosController {
 }
 ```
 
-Podemos instanciar o `ProdutoDao` direto do controller, mas é muito mais interessante aproveitar o gerenciamento de dependências que o VRaptor faz e receber o DAO no construtor. E, para que isso seja possível, basta anotar o DAO com `@RequestScope` e o VRaptor vai se encarregar de criá-lo e injetá-lo na sua classe:
+Podemos instanciar o `ProdutoDao` direto do controller, mas é muito mais interessante aproveitar o gerenciamento de dependências que o VRaptor faz e receber o DAO no construtor. E, para que isso seja possível, basta anotar o DAO com `@RequestScoped` e o VRaptor vai se encarregar de criá-lo e injetá-lo na sua classe:
 
 ```java
-@RequestScope
+@RequestScoped
 public class ProdutoDao {
     //...
 }
@@ -120,7 +120,7 @@ public class ProdutosController {
 
 ###Formulário de adição: redirecionamento
 
-Temos uma listagem de Produtos, mas ainda não temos como cadastrá-los. Vamos então criar um formulário de adição de produtos. Para não ter que acessar o JSP diretamente, vamos criar uma lógica vazia que só redireciona para o JSP:
+Temos uma listagem de produtos, mas ainda não temos como cadastrá-los. Vamos então criar um formulário de adição de produtos. Para não ter que acessar o JSP diretamente, vamos criar uma lógica vazia que só redireciona para o JSP:
 
 ```java
 @Controller
@@ -142,7 +142,7 @@ Podemos acessar o formulário, que estará em `/WEB-INF/jsp/produtos/form.jsp`, 
 </form>
 ```
 
-Como o formulário vai salvar o Produto pela URI `/produtos/adiciona`, precisamos criar esse método no nosso controller:
+Como o formulário vai salvar o produto pela URI `/produtos/adiciona`, precisamos criar esse método no nosso controller:
 
 ```java
 @Controller
@@ -153,7 +153,7 @@ public class ProdutosController {
 }
 ```
 
-Repare nos nomes dos nossos inputs: `produto.nome`, `produto.descricao` e `produto.preco`. Se recebermos um `Produto` no método adiciona com o nome `produto`, o VRaptor vai popular os seus campos `nome`, `descricao` e `preco`, usando os seus setters no `Produto`, com os valores digitados nos inputs. Inclusive o campo preco, vai ser convertido para `Double` antes de ser setado no produto. Veja mais sobre isso no capítulo de converters.
+Repare nos nomes dos nossos inputs: `produto.nome`, `produto.descricao` e `produto.preco`. Se recebermos um `Produto` no método adiciona com o nome `produto`, o VRaptor vai popular os seus campos `nome`, `descricao` e `preco`, usando os seus setters no `Produto`, com os valores digitados nos inputs. Inclusive o campo `preco`, vai ser convertido para `Double` antes de ser setado no produto. Veja mais sobre isso no capítulo de [converters](https://github.com/caelum/vraptor4/wiki/05---Conversores).
 
 Então, usando os nomes corretamente nos inputs do form, basta criar seu método adiciona:
 
