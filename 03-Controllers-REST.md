@@ -49,7 +49,7 @@ cliente.usuario.login=fulano
 ```
 
 e os campos correspondentes, navegando por getters e setters a partir do cliente, serão setados.
-Se um atributo do objeto ou parâmetro do método for uma lista (List<> ou array), você pode passar vários parâmetros usando colchetes e índices:
+Se um atributo do objeto ou parâmetro do método for uma lista (List<>, array ou Set<>), você pode passar vários parâmetros usando colchetes e índices:
 
 ```jsp
 cliente.telefones[0]=(11) 5571-2751 #no caso de ser uma lista de String
