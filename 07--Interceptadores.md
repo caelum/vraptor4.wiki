@@ -1,39 +1,33 @@
-###Para quê interceptar?
-
 O uso de interceptadores é feito para executar alguma tarefa antes e/ou depois de uma lógica de negócios, sendo os usos mais comuns a validação de dados, controle de conexão e transação do banco, log e criptografia/compactação de dados.
 
 ###Como interceptar?
 
-No VRaptor utilizamos uma abordagem onde o interceptador define quem será interceptado, muito mais próxima a abordagens de interceptação que aparecem em sistemas baseados em AOP (programação orientada a aspectos) do que a abordagem da versão anterior do vraptor.
+No VRaptor utilizamos uma abordagem onde o interceptador define quem será interceptado, muito mais próxima a abordagens de interceptação que aparecem em sistemas baseados em <strong>AOP</strong> (Programação Orientada a Aspectos).
 
 Portanto, para interceptar uma requisição, basta implementar a interface `Interceptor` e anotar a classe com a anotação `@Intercepts`. Assim como qualquer outro componente, com o uso das anotações de escopo você pode dizer em que escopo o interceptador será armazenado.
 
 ```java
 public interface Interceptor {
 
-    void intercept(InterceptorStack stack, ResourceMethod method,
+    void intercept(InterceptorStack stack, ControllerMethod method,
                     Object resourceInstance) throws InterceptionException;
 
-    boolean accepts(ResourceMethod method);
+    boolean accepts(ControllerMethod method);
 
 }
 ```
 
 ###Exemplo simples
 
-A classe a seguir mostra um exemplo de como interceptar todas as requisições em um escopo de requisição e simplesmente mostrar na saída do console o que está sendo invocado.
-Lembre-se de que o interceptador é um componente como qualquer outro e pode receber em seu construtor quaisquer dependências por meio de Injeção de Dependências.
+A classe a seguir mostra um exemplo de como interceptar todas as requisições em um escopo de requisição e simplesmente mostrar na saída do console o que está sendo invocado. Lembre-se de que o interceptador é um componente como qualquer outro e pode receber quaisquer dependências por meio de Injeção de Dependências.
 
 ```java
 @Intercepts
 @RequestScoped
 public class Log implements Interceptor {
 
+    @Inject
     private final HttpServletRequest request;
-
-    public Log(HttpServletRequest request) {
-        this.request = request;
-    }
 
     /*
      * Este interceptor deve interceptar o method dado? Neste caso vai interceptar
@@ -60,21 +54,19 @@ public class Log implements Interceptor {
 
 ###Exemplo com Hibernate
 
-Provavelmente, um dos usos mais comuns do Interceptor é para a implementação do famigerado pattern Open Session In View, que fornece uma conexão com o banco de dados sempre que há uma requisição para sua aplicação. E ao fim dessa requisição, a conexão é liberada. O grande ganho disso é evitar exceções como LazyInitializationException no momento da renderização dos JSPs.
-Abaixo, está um simples exemplo, que para todas as requisições abre uma transação com o banco de dados. E ao fim da execução da lógica e da exibição da página para o usuário, commita a transação e logo em seguida fecha a conexão com o banco.
+Provavelmente, um dos usos mais comuns do interceptor é para a implementação do pattern <stron>Open Session In View</stron>, que fornece uma conexão com o banco de dados sempre que há uma requisição para sua aplicação. E ao fim dessa requisição, a conexão é liberada.
+
+Abaixo, está um simples exemplo, que para todas as requisições abre uma transação com o banco de dados. E ao fim da execução da lógica e da exibição da página para o usuário, executa o commit na transação e logo em seguida fecha a conexão com o banco.
 
 ```java
 @RequestScoped
 @Intercepts
-public class DatabaseInterceptor implements br.com.caelum.vraptor.Interceptor {
+public class DatabaseInterceptor implements Interceptor {
 
+    @Inject
     private final Database controller;
 
-    public DatabaseInterceptor(Database controller) {
-        this.controller = controller;
-    }
-
-    public void intercept(InterceptorStack stack, ResourceMethod method, Object instance)
+    public void intercept(InterceptorStack stack, ControllerMethod method, Object instance)
         throws InterceptionException {
         try {
             controller.beginTransaction();
@@ -95,7 +87,7 @@ public class DatabaseInterceptor implements br.com.caelum.vraptor.Interceptor {
 }
 ```
 
-Dessa forma, no seu Recurso, bastaria o seguinte código para utilizar a conexão disponível:
+Dessa forma, no seu Controller, bastaria o seguinte código para utilizar a conexão disponível:
 
 ```java
 @Resource
@@ -117,7 +109,7 @@ public class FuncionarioController {
 
 ###Como garantir ordem: after e before
 
-Se é preciso garantir a ordem de execução de um conjunto de interceptors, você pode usar os atributos <strong>after</strong> e <strong>before</strong> da anotação @Intercepts. Suponha que o PrimeiroInterceptor tenha que rodar antes do SegundoInterceptor, então você pode configurar isso tanto com:
+Se é preciso garantir a ordem de execução de um conjunto de interceptors, você pode usar os atributos `after` e `before` da anotação `@Intercepts`. Suponha que o `PrimeiroInterceptor` tenha que rodar antes do `SegundoInterceptor`, então você pode configurar isso tanto com:
 
 ```java
 @Intercepts(before=SegundoInterceptor.class)
@@ -153,19 +145,19 @@ O VRaptor possui sua própria sequência de interceptor, e você pode definir a 
 
 Aqui estão os principais interceptors do VRaptor e o que eles produzem:
 
-* `ResourceLookupInterceptor` - o primeiro interceptor. Procura o ResourceMethod correto, que será passado como argumento nos métodos accepts() e intercept(). É o after padrão.
+* `ResourceLookupInterceptor` - o primeiro interceptor. Procura o ResourceMethod correto, que será passado como argumento nos métodos `accepts()` e `intercept()`. É o after padrão.
 
-* `ParametersInstantiatorInterceptor` - instancia os parâmetros do método baseado no request. Os parâmetros estarão disponíveis via MethodInfo#getParameters().
+* `ParametersInstantiatorInterceptor` - instancia os parâmetros do método baseado no request. Os parâmetros estarão disponíveis via `MethodInfo#getParameters()`.
 
-* `InstantiateInterceptor` - instancia o controller, que será passado como último parâmetro do método intercept().
+* `InstantiateInterceptor` - instancia o controller, que será passado como último parâmetro do método `intercept()`.
 
-* `ExecuteMethodInterceptor` - executa o ResourceMethod. O retorno do método estará disponível via MethodInfo#getResult(). É o before padrão.
+* `ExecuteMethodInterceptor` - executa o `ControllerMethod`. O retorno do método estará disponível via `MethodInfo#getResult()`. É o before padrão.
 
-* `OutjectResult` - inclui o retorno do ResourceMethod na view.
+* `OutjectResult` - inclui o retorno do `ResourceMethod` na view.
 
 * `ForwardToDefaultViewInterceptor` - redireciona (forward) para a jsp padrão se nenhuma outra view foi usada.
 
-Se você precisa executar um Interceptor após o ExecuteMethodInterceptor, você <strong>deve</strong> setar o atributo before, para evitar ciclos. O ForwardToDefaultViewInterceptor é um bom valor, já que nenhum outro interceptor pode rodar depois dele:
+Se você precisa executar um interceptor após o `ExecuteMethodInterceptor`, você <strong>deve</strong> setar o atributo `before`, para evitar ciclos. O `ForwardToDefaultViewInterceptor` é um bom valor, já que nenhum outro interceptor pode rodar depois dele:
 
 ```java
 @Intercepts(after=ExecuteMethodInterceptor.class,
