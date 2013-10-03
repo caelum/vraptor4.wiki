@@ -1,7 +1,8 @@
-Remoção dos escopos
+Descrever aqui um gua das mudanças entre o vraptor 3 e vraptor 4, como migrar, etc.
 
-Nós removemos todos os antigos scopos do core do vraptor. <br>
-No lugar deles, você pode usar os seguintes escopos definidos no pacote `javax.enterprise.context`:
+###Remoção dos escopos
+
+Nós removemos todos os antigos scopos do core do vraptor. No lugar deles, você pode usar os seguintes escopos definidos no pacote `javax.enterprise.context`:
 
 ```Java
 @javax.enterprise.context.RequestScoped
@@ -11,9 +12,7 @@ No lugar deles, você pode usar os seguintes escopos definidos no pacote `javax.
 @javax.enterprise.context.Dependent
 ```
 
-
-
-Não existe mais a interface Localization
+###Não existe mais a interface Localization
 
 No lugar de receber a `Localization` e chamar os métodos `.getLocale()` ou <br>
 `.getBundle()`, agora você pode injetar diretamente esses elementos, algo como:
@@ -24,17 +23,19 @@ public class MinhaClasse {
 	@Inject private ResourceBundle bundle;
 }
 ```
+
 A maior diferença é que onde você fazia: 
+
 ``` Java
 localization.getBundle().getMessage("key");
 ```
  
 Você vai chamar diretamente o `getString` do bundle:
+
 ```Java
 bundle.getString("key");
 ```
 
+### Novo modelo de interceptor sem Interface
 
-novo modelo de interceptor sem Interface
-
-TODO
+Ver no capítulo de interceptores.
