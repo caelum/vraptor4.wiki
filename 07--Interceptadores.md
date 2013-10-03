@@ -77,7 +77,7 @@ O VRaptor possui sua própria sequência de interceptor, e você pode definir a 
 
 Aqui estão os principais interceptors do VRaptor e o que eles produzem:
 
-* `ResourceLookupInterceptor` - o primeiro interceptor. Procura o ResourceMethod correto, que será passado como argumento nos métodos `accepts()` e `intercept()`. É o after padrão.
+* `ControllerLookupInterceptor` - o primeiro interceptor. Procura o ControllerMethod correto, que será passado como argumento nos métodos `accepts()` e `intercept()`. É o after padrão.
 
 * `ParametersInstantiatorInterceptor` - instancia os parâmetros do método baseado no request. Os parâmetros estarão disponíveis via `MethodInfo#getParameters()`.
 
