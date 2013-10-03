@@ -4,18 +4,7 @@ O uso de interceptadores é feito para executar alguma tarefa antes e/ou depois 
 
 No VRaptor utilizamos uma abordagem onde o interceptador define quem será interceptado, muito mais próxima a abordagens de interceptação que aparecem em sistemas baseados em <strong>AOP</strong> (Programação Orientada a Aspectos).
 
-Portanto, para interceptar uma requisição, basta implementar a interface `Interceptor` e anotar a classe com a anotação `@Intercepts`. Assim como qualquer outro componente, com o uso das anotações de escopo você pode dizer em que escopo o interceptador será armazenado.
-
-```java
-public interface Interceptor {
-
-    void intercept(InterceptorStack stack, ControllerMethod method,
-                    Object resourceInstance) throws InterceptionException;
-
-    boolean accepts(ControllerMethod method);
-
-}
-```
+Portanto, para interceptar uma requisição, basta anotar a classe com a anotação `@Intercepts`. Assim como qualquer outro componente, com o uso das anotações de escopo você pode dizer em que escopo o interceptador será armazenado.
 
 ###Exemplo simples
 
@@ -29,82 +18,25 @@ public class Log implements Interceptor {
     @Inject
     private final HttpServletRequest request;
 
-    /*
-     * Este interceptor deve interceptar o method dado? Neste caso vai interceptar
-     * todos os métodos.
-     * method.getMethod() retorna o método java que está sendo executado
-     * method.getResourceClass().getType() retorna a classe que está sendo executada
-     */
-    public boolean accepts(ResourceMethod method) {
-        return true;
-    }
-
-    public void intercept(InterceptorStack stack, ResourceMethod method,
-                        Object resourceInstance) throws InterceptionException {
+    @AroundCall
+    public void intercept(SimpleInterceptorStack stack) {
         System.out.println("Interceptando " + request.getRequestURI());
         // código a ser executado antes da lógica
 
-        stack.next(method, resourceInstance); // continua a execução
-
-        // código a ser executádo depois da lógica
+        stack.next(); // continua a execução
     }
-
 }
 ```
 
-###Exemplo com Hibernate
+###Definindo quando interceptar
 
-Provavelmente, um dos usos mais comuns do interceptor é para a implementação do pattern <stron>Open Session In View</stron>, que fornece uma conexão com o banco de dados sempre que há uma requisição para sua aplicação. E ao fim dessa requisição, a conexão é liberada.
-
-Abaixo, está um simples exemplo, que para todas as requisições abre uma transação com o banco de dados. E ao fim da execução da lógica e da exibição da página para o usuário, executa o commit na transação e logo em seguida fecha a conexão com o banco.
+No exemplo acima todas as requisições são interceptadas. Podemos então definir que iremos interceptar apenas os métodos que possuem uma anotação chamada `@Audit`. Para isso basta implementar um método que retorne um `boolean`com a condição necessária e anotá-lo com `@Accepts`.
 
 ```java
-@RequestScoped
-@Intercepts
-public class DatabaseInterceptor implements Interceptor {
-
-    @Inject
-    private final Database controller;
-
-    public void intercept(InterceptorStack stack, ControllerMethod method, Object instance)
-        throws InterceptionException {
-        try {
-            controller.beginTransaction();
-            stack.next(method, instance);
-            controller.commit();
-        } finally {
-            if (controller.hasTransaction()) {
-                controller.rollback();
-            }
-            controller.close();
-        }
+    @Accepts
+    public boolean accepts(ControllerMethod method) {
+        return method.containsAnnotation(Audit.class);
     }
-
-    public boolean accepts(ResourceMethod method) {
-        return true;
-    }
-
-}
-```
-
-Dessa forma, no seu Controller, bastaria o seguinte código para utilizar a conexão disponível:
-
-```java
-@Resource
-public class FuncionarioController {
-
-    public FuncionarioController(Result result, Database controller) {
-        this.result = result;
-        this.controller = controller;
-    }
-
-    @Post
-    @Path("/funcionario")
-    public void adiciona(Funcionario funcionario) {
-        controller.getFuncionarioDao().adiciona(funcionario);
-        ...
-    }
-}
 ```
 
 ###Como garantir ordem: after e before
@@ -113,7 +45,7 @@ Se é preciso garantir a ordem de execução de um conjunto de interceptors, voc
 
 ```java
 @Intercepts(before=SegundoInterceptor.class)
-public class PrimeiroInterceptor implements Interceptor {
+public class PrimeiroInterceptor {
     ...
 }
 ```
@@ -122,7 +54,7 @@ quanto com:
 
 ```java
 @Intercepts(after=PrimeiroInterceptor.class)
-public class SegundoInterceptor implements Interceptor {
+public class SegundoInterceptor {
     ...
 }
 ```
@@ -132,7 +64,7 @@ Você pode especificar mais de um Interceptor:
 ```java
 @Intercepts(after={PrimeiroInterceptor.class, SegundoInterceptor.class},
             before={QuartoInterceptor.class, QuintoInterceptor.class})
-public class TerceiroInterceptor implements Interceptor {
+public class TerceiroInterceptor {
     ...
 }
 ```
