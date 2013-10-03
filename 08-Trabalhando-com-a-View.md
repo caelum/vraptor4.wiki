@@ -404,3 +404,34 @@ Ao invés do parâmetro fixo, você pode passar variáveis do JSTL, como por exe
 ```jsp
 <a href="${linkTo[ClientController].show(client.id)}">ver cliente ${client.name}</a>
 ```
+
+###Inclusão automática de parâmetros
+
+Você pode anotar seu método com `@IncludeParameters` para que todos os parâmetros de um método do seu controller sejam inclusos automaticamente na `view`. 
+
+Então, no lugar de fazer algo como:
+
+```java
+    public void filtra(Intervalo intervalo, Representante representante,
+            Unidade unidade, BigDecimal valorMaximo, BigDecimal valorMin) {
+
+        // lógica de filtro
+
+        resulte.include("intervalo", intervalo);
+        resulte.include("representante", representante);
+        resulte.include("valorMaximo", valorMaximo);
+        resulte.include("valorMin", valorMin);
+}
+```
+
+Agora você pode fazer:
+
+```java
+    @IncludeParameters
+    public void filtra(Intervalo intervalo, Representante representante,
+            Unidade unidade, BigDecimal valorMaximo, BigDecimal valorMin) {
+
+        // lógica de filtro
+}
+```
+Todos os parâmetros estarão disponiveis pela jsp com EL: `${intervalo.inicio}` 
