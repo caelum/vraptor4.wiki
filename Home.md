@@ -1,4 +1,6 @@
-Welcome to the vraptor4 wiki! See [pages](https://github.com/caelum/vraptor4/wiki/_pages) for documentation in portuguese.
+VRaptor 4 is a MVC action-based framework, on top of CDI.
+
+See [pages](https://github.com/caelum/vraptor4/wiki/_pages) for documentation in portuguese.
 
 English documentation is welcome.
 
