@@ -14,4 +14,4 @@ For a quick start, you can use this snippet it your maven POM:
 </dependency>
 ```
 
-Or you can download it directly <a href="https://bintray.com/caelum/VRaptor4">at our artifcats repository</a>.
+Or you can download it directly <a href="https://bintray.com/caelum/VRaptor4">at our artifacts repository</a>.
