@@ -28,7 +28,7 @@ public class Log {
 }
 ```
 
-Para executar um código apenas antes ou depois da execução do controller, você pode usar as anotações `@BeforeCall` e `@AfterCall`:
+Para executar um código apenas antes ou depois da execução do controller, podemos usar as anotações `@BeforeCall` e `@AfterCall`:
 
 ```java
 @Intercepts
