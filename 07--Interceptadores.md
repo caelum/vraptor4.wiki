@@ -13,7 +13,7 @@ A classe a seguir mostra um exemplo de como interceptar todas as requisições e
 ```java
 @Intercepts
 @RequestScoped
-public class Log implements Interceptor {
+public class Log {
 
     @Inject
     private final HttpServletRequest request;
@@ -27,6 +27,25 @@ public class Log implements Interceptor {
     }
 }
 ```
+
+Para executar um código apenas antes ou depois da execução do controller, você pode usar as anotações `@BeforeCall` e `@AfterCall`:
+
+```java
+@Intercepts
+@RequestScoped
+public class Log {
+    @BeforeCall
+    public void before() {
+        // código a ser executado antes da lógica
+    }
+    @AfterCall
+    public void after() {
+        // código a ser executado depois da lógica
+    }
+}
+```
+
+Repare que não é mais obrigatório implementar a interface `Interceptor`, basta criar a classe e usar as anotações acima.
 
 ###Definindo quando interceptar
 
