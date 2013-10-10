@@ -236,7 +236,7 @@ Se quisermos criar um carrinho de compras no nosso sistema, precisamos de alguma
 
 ```java
 @SessionScoped
-public class CarrinhoDeCompras {
+public class CarrinhoDeCompras implements Serializable{
     private List<Produto> itens = new ArrayList<Produto>();
 
     public List<Produto> getTodosOsItens() {
@@ -249,11 +249,13 @@ public class CarrinhoDeCompras {
 }
 ```
 
+A especificação do CDI obriga todas as classes que são SessionScoped a implementarem Serializable. Deste modo os objetos criados a partir desta classe podem ser passivados.
+
 Como esse carrinho de compras é um componente, podemos recebê-lo no controller que vai cuidar do carrinho de compras:
 
 ```java
 @Controller
-public class CarrinhoController {
+public class CarrinhoController implements Serializable{
 
     @Inject
     private final CarrinhoDeCompras carrinho;
@@ -267,6 +269,8 @@ public class CarrinhoController {
     }
 }
 ```
+
+Essa classe precisa implementar Serializable já que o escopo dela é o `SessionScoped` e os objetos criados a partir dela podem ser serializados para manter o estado da sessão. Essa necessidade é descrita na especificação no CDI e deve ser respeitada. Caso contrário o container vai lançar uma exception no momento da inicialização.
 
 Além do escopo de sessão existe o escopo de Aplicação com a anotação `@ApplicationScoped`. Os componentes anotados com `@ApplicationScoped` serão criados apenas uma vez em toda a aplicação.
 
