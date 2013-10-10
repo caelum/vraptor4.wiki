@@ -58,6 +58,20 @@ No exemplo acima todas as requisições são interceptadas. Podemos então defin
     }
 ```
 
+No VRaptor4 também temos outra maneira de definir a condição de aceitação. O exemplo acima é um caso bem comum e acabamos tendo de repetir esse código muitas vezes. Para essas situações você pode usar a annotation `@AcceptsWithAnnotations`. 
+
+```java
+@AcceptsWithAnnotations(Audit.class)
+public class AuditInterceptor {
+	
+    @AroundCall
+    public void around(SimpleInterceptorStack stack){
+        stack.next();
+    }
+}
+```
+
+
 ###Como garantir ordem: after e before
 
 Se é preciso garantir a ordem de execução de um conjunto de interceptors, você pode usar os atributos `after` e `before` da anotação `@Intercepts`. Suponha que o `PrimeiroInterceptor` tenha que rodar antes do `SegundoInterceptor`, então você pode configurar isso tanto com:
