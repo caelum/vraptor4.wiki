@@ -71,6 +71,43 @@ public class AuditInterceptor {
 }
 ```
 
+###Criando o seu Accepts customizado
+
+Logo acima usamos o exemplo do Accepts customizado. Este é um que já vem pronto VRaptor. Mas nada impede de você criar o seu para as suas necessidades. O fluxo é bem parecido com o de criação de uma validação customizada para a BeanValidation. Primeiro você deve criar sua Annotation.
+
+
+```java
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+@AcceptsConstraint(WithAnnotationAcceptor.class)
+@Inherited
+public @interface AcceptsWithAnnotations {
+      public Class<? extends Annotation>[] value();
+}
+```
+
+Perceba que usamos a Annotation `@AcceptsConstraint` para indicar qual a classe responsável por fazer a verificação. Agora precisamos implementar essa classe.
+
+```java
+public class WithAnnotationAcceptor implements AcceptsValidator<AcceptsWithAnnotations> {
+
+	@Override
+	public boolean validate(ControllerMethod controllerMethod,
+			ControllerInstance instance) {
+                //aqui entra sua logica de validação do método ou instancia do controller.
+		return true;
+	}
+
+	@Override
+	public void initialize(AcceptsWithAnnotations annotation) {
+                //aqui você pode acessar as informações contidas na annotation customizada.
+		this.allowedTypes = Arrays.asList(annotation.value());
+	}
+}
+```
+
+Esta classe só precisa implemetar a interface `AcceptsValidator<T>` onde T é o tipo da sua Annotation customizada. Dessa maneira você pode criar as suas condições customizadas e disponibilizá-las para todos os projetos que você precisa.
+
 
 ###Como garantir ordem: after e before
 
