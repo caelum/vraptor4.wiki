@@ -2,7 +2,7 @@ Descrever aqui um gua das mudanças entre o vraptor 3 e vraptor 4, como migrar, 
 
 ###Java 7 e CDI 1.1
 
-Para utilizar o VRaptor é necessário possuir o JDK 7, e possui um Application Server ou Servlet Container que possua suporte ao Servlet 3.1.
+Para utilizar o VRaptor é necessário possuir o JDK 7 e um Application Server ou Servlet Container que possua suporte ao Servlet 3.1.
 
 ###Containers IoC
 
