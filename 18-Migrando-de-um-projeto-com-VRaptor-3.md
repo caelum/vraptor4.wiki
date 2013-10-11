@@ -71,3 +71,11 @@ Ver no capítulo de interceptores.
 ###LinkTo
 
 A funcionalidade LinkTo foi atualizada e agora suporta o uso de métodos nas chamadas. Sendo assim você deve converter todas as chamadas de `${linkTo[Controller].metodo[0, 1]}` para `${linkTo[Controller].metodo(0, 1)}`. Veja mais informações no capítulo sobre Views.
+
+###Serialização e deserialização
+
+Para seguir com a especificação do HTML5, todas as datas usadas na serialização e deserialização usam o formato ISO8601.
+
+###Restfulie
+
+Não é suportado mais no core do VRaptor, mas sim como plugin.
