@@ -10,9 +10,23 @@ A maior alteração do VRaptor é de usar o CDI (Context Dependency Injection). 
 
 O CDI exige que cada classe possua o construtor padrão (sem argumentos). Sendo assim você deverá adicionar o construtor padrão em todos os componentes. E o construtor onde serão injetados os componentes deve possuir a anotação `@Inject`.
 
+###Alterações em assinaturas de métodos e classes
+
+Muitas classes internas foram atualizadas ou removidas. Se você sobrescreveu algum comportamento interno do VRaptor, verifique em nossa _api docs_ as novas assinaturas.
+
+Todos os métodos anotados com `@Deprecated` do VRaptor 3 foram removidos.
+
+###OGNL
+
+Se você usava o OGNL, ele não é mais suportado no VRaptor 4. Atualmente é suportado apenas o IOGI, que possui todas as funcionalidades do OGNL, além de suporte a `Set` e objetos imutáveis.
+
 ###Validação
 
 A validação fluente foi removida, e agora você pode usar o Bean Validation. Para compatibilidade você pode usar os métodos `Validator.check(boolean, Message)` para efetuar validações mais simples.
+
+###Converters
+
+Os converters sofreram alterações, e agora não recebem mais o objeto `Localization` no construtor. Se você precisa usar algo baseado no `Locale`, você deve injetá-lo no construtor.
 
 ###Remoção dos escopos
 
@@ -53,3 +67,7 @@ bundle.getString("key");
 ### Novo modelo de interceptor sem Interface
 
 Ver no capítulo de interceptores.
+
+###LinkTo
+
+A funcionalidade LinkTo foi atualizada e agora suporta o uso de métodos nas chamadas. Sendo assim você deve converter todas as chamadas de `${linkTo[Controller].metodo[0, 1]}` para `${linkTo[Controller].metodo(0, 1)}`. Veja mais informações no capítulo sobre Views.
