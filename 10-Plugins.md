@@ -7,8 +7,8 @@ https://github.com/caelum/vraptor-jpa
 ```xml
 <dependency>
     <groupId>br.com.caelum.vraptor</groupId>
-    <artifactId>000000000000</artifactId>
-    <version>000000000000</version>
+    <artifactId>vraptor-jpa<artifactId>
+    <version>1.0.0</version> <!-- ou a última versão disponível -->
 </dependency>
 ```
 
@@ -21,8 +21,8 @@ https://github.com/garcia-jj/vraptor-plugin-hibernate4
 ```xml
 <dependency>
     <groupId>br.com.caelum.vraptor</groupId>
-    <artifactId>000000000000</artifactId>
-    <version>000000000000</version>
+    <artifactId>vraptor-plugin-hibernate4</artifactId>
+    <version>1.0.0</version> <!-- ou a última versão disponível -->
 </dependency>
 ```
 
@@ -33,8 +33,8 @@ https://github.com/caelum/vraptor-simplemail
 ```xml
 <dependency>
     <groupId>br.com.caelum.vraptor</groupId>
-    <artifactId>000000000000</artifactId>
-    <version>000000000000</version>
+    <artifactId>vraptor-simplemail</artifactId>
+    <version>1.0.0</version> <!-- ou a última versão disponível -->
 </dependency>
 ```
 
@@ -45,7 +45,13 @@ https://github.com/caelum/vraptor-environment
 ```xml
 <dependency>
     <groupId>br.com.caelum.vraptor</groupId>
-    <artifactId>000000000000</artifactId>
-    <version>000000000000</version>
+    <artifactId>vraptor-environment</artifactId>
+    <version>1.0.0</version> <!-- ou a última versão disponível -->
 </dependency>
 ```
+
+###VRaptor contrib
+
+https://github.com/caelum/vraptor-contrib
+
+Aqui você pode encontrar alguns plugins feitos por usuários do vraptor.
