@@ -28,8 +28,8 @@ Nós removemos todos os antigos scopos do core do vraptor. No lugar deles, você
 
 ###Não existe mais a interface Localization
 
-No lugar de receber a `Localization` e chamar os métodos `.getLocale()` ou <br>
-`.getBundle()`, agora você pode injetar diretamente esses elementos, algo como:
+No lugar de receber a `Localization` e chamar os métodos `.getLocale()` ou `.getBundle()`, agora você pode injetar diretamente esses elementos, algo como:
+
 ```Java
 public class MinhaClasse {
 
