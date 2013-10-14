@@ -4,6 +4,14 @@ Descrever aqui um guia das mudanças entre o vraptor 3 e vraptor 4, como migrar,
 
 Para utilizar o VRaptor é necessário possuir o JDK 7 e um Application Server ou Servlet Container que possua suporte ao Servlet 3.1.
 
+Se você estiver usando um Servlet Container como o Jetty ou o Tomcat, você precisa configurar um listener do Weld na sua aplicação. É necessário adicionar o seguinte trecho ao web.xml:
+
+```
+<listener>
+   <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
+</listener>
+```
+
 ###Containers IoC
 
 A maior alteração do VRaptor é de usar o CDI (Context Dependency Injection). Com isso não é necessário mais usar os providers anteriores (Guice, Pico e Spring).
