@@ -8,7 +8,7 @@ Se você quiser usar o Maven, você pode adicionar o artefato do VRaptor como de
 <dependency>
     <groupId>br.com.caelum</groupId>
     <artifactId>vraptor</artifactId>
-    <version>4.0-beta-SNAPSHOT</version> <!--ou a última versão disponível-->
+    <version>4.0.0-beta-2</version> <!--or the latest version-->
 </dependency>
 ```
 
