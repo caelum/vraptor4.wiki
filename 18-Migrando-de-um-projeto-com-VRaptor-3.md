@@ -1,4 +1,4 @@
-Descrever aqui um gua das mudanças entre o vraptor 3 e vraptor 4, como migrar, etc.
+Descrever aqui um guia das mudanças entre o vraptor 3 e vraptor 4, como migrar, etc.
 
 ###Java 7 e CDI 1.1
 
@@ -8,7 +8,7 @@ Para utilizar o VRaptor é necessário possuir o JDK 7 e um Application Server o
 
 A maior alteração do VRaptor é de usar o CDI (Context Dependency Injection). Com isso não é necessário mais usar os providers anteriores (Guice, Pico e Spring).
 
-O CDI exige que cada classe possua o construtor padrão (sem argumentos). Sendo assim você deverá adicionar o construtor padrão em todos os componentes. E o construtor onde serão injetados os componentes deve possuir a anotação `@Inject`.
+O CDI **exige** que cada classe possua o construtor padrão (sem argumentos). Sendo assim você deverá adicionar o construtor padrão em todos os componentes. E o construtor onde serão injetados os componentes deve possuir a anotação `@Inject`.
 
 ###Alterações em assinaturas de métodos e classes
 
@@ -26,7 +26,7 @@ A validação fluente foi removida, e agora você pode usar o Bean Validation. P
 
 ###Converters
 
-Os converters sofreram alterações, e agora não recebem mais o objeto `Localization` no construtor. Se você precisa usar algo baseado no `Locale`, você deve injetá-lo no construtor.
+Os converters sofreram alterações, e agora não recebem mais o objeto `ResourceBundle` no método `convert`. Se você precisa usar algo baseado no `Locale`, você deve injetá-lo no construtor.
 
 ###Remoção dos escopos
 
