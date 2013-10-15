@@ -30,6 +30,8 @@ Se você usava o OGNL, ele não é mais suportado no VRaptor 4. Atualmente é su
 
 A validação fluente foi removida, e agora você pode usar o Bean Validation. Para compatibilidade você pode usar os métodos `Validator.check(boolean, Message)` para efetuar validações mais simples.
 
+A interface `Validator` foi alterada de pacote, e agora está localizada em `br.com.caelum.vraptor.validator.Validator`.
+
 ###Converters
 
 Os converters sofreram alterações, e agora não recebem mais o objeto `ResourceBundle` no método `convert`. Se você precisa usar algo baseado no `Locale`, você deve injetá-lo no construtor.
