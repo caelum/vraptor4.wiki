@@ -36,6 +36,8 @@ A interface `Validator` foi alterada de pacote, e agora está localizada em `br.
 
 Os converters sofreram alterações, e agora não recebem mais o objeto `ResourceBundle` no método `convert`. Se você precisa usar algo baseado no `Locale`, você deve injetá-lo no construtor.
 
+A interface Converter foi alterada de pacote, e agora está localizada em br.com.caelum.vraptor.converter.Converter.
+
 ###Remoção dos escopos
 
 Nós removemos todos os antigos scopos do core do vraptor. No lugar deles, você pode usar os seguintes escopos definidos no pacote `javax.enterprise.context`:
