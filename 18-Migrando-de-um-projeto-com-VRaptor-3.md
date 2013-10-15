@@ -5,9 +5,9 @@ Para utilizar o VRaptor é necessário possuir o JDK 7 e um Application Server o
 Se você estiver usando um Servlet Container como o Jetty ou o Tomcat, você precisa configurar um listener do Weld na sua aplicação. É necessário adicionar o seguinte trecho ao web.xml:
 
 ```xml
-<listener>
-   <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
-</listener>
+<listener> 
+   <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class> 
+</listener> 
 ```
 
 ###Containers IoC
@@ -38,7 +38,7 @@ Os converters sofreram alterações, e agora não recebem mais o objeto `Resourc
 
 Nós removemos todos os antigos scopos do core do vraptor. No lugar deles, você pode usar os seguintes escopos definidos no pacote `javax.enterprise.context`:
 
-```Java
+```java
 @javax.enterprise.context.RequestScoped
 @javax.enterprise.context.SessionScoped
 @javax.enterprise.context.ApplicationScoped
@@ -54,7 +54,7 @@ A anotação `@Resource` foi substituída pela anotação `@Controller` e possui
 
 No lugar de receber a `Localization` e chamar os métodos `.getLocale()` ou `.getBundle()`, agora você pode injetar diretamente esses elementos, algo como:
 
-```Java
+```java
 public class MinhaClasse {
 
 	@Inject private Locale locale;
@@ -64,13 +64,13 @@ public class MinhaClasse {
 
 A maior diferença é que onde você fazia: 
 
-``` Java
+```java
 localization.getBundle().getMessage("key");
 ```
  
 Você vai chamar diretamente o `getString` do bundle:
 
-```Java
+```java
 bundle.getString("key");
 ```
 
