@@ -1,12 +1,10 @@
-Descrever aqui um guia das mudanças entre o vraptor 3 e vraptor 4, como migrar, etc.
-
 ###Java 7 e CDI 1.1
 
 Para utilizar o VRaptor é necessário possuir o JDK 7 e um Application Server ou Servlet Container que possua suporte ao Servlet 3.1.
 
 Se você estiver usando um Servlet Container como o Jetty ou o Tomcat, você precisa configurar um listener do Weld na sua aplicação. É necessário adicionar o seguinte trecho ao web.xml:
 
-```
+```xml
 <listener>
    <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
 </listener>
@@ -47,6 +45,10 @@ Nós removemos todos os antigos scopos do core do vraptor. No lugar deles, você
 @javax.enterprise.context.ConversationScoped
 @javax.enterprise.context.Dependent
 ```
+
+###@Resource substituído pelo @Controller
+
+A anotação `@Resource` foi substituída pela anotação `@Controller` e possui o mesmo efeito.
 
 ###Não existe mais a interface Localization
 
