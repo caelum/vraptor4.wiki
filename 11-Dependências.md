@@ -1,1 +1,0 @@
-Descrever aqui a lista de dependências do vraptor, lista de jars, utilidade, etc.
