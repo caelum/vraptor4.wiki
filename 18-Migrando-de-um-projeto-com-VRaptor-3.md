@@ -9,9 +9,9 @@ Se você estiver usando um Servlet Container como o Jetty ou o Tomcat, você pre
    <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class> 
 </listener> 
 ```
-### beans.xml
+### Beans.xml
 
-Como agora o VRaptor usa o CDI como container, para ele conseguir escanear suas classes você precisa adicionar o arquivo `beans.xml` dentro da pasta `resources/META-INF/beans.xml` de seu projeto. Você pode usar como exemplo o arquivo [beans.xml do nosso blank-project](https://github.com/caelum/vraptor4/blob/master/vraptor-blank-project/src/main/resources/META-INF/beans.xml).
+Como agora o VRaptor usa o CDI como container, para ele conseguir escanear suas classes você precisa adicionar o arquivo `beans.xml` dentro da pasta `META-INF/beans.xml` de seu projeto. Se você usa maven, adicione em `/src/main/resources/META-INF`. Você pode usar como exemplo o arquivo [beans.xml do nosso blank-project](https://github.com/caelum/vraptor4/blob/master/vraptor-blank-project/src/main/resources/META-INF/beans.xml).
 
 ###Containers IoC
 
