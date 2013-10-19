@@ -1,8 +1,10 @@
-O VRaptor 4 depende do CDI 1.1, portanto só funcionará nos servidores que suportem essa versão do CDI.
+O VRaptor 4 depende do JDK 1.7 e do CDI 1.1, portanto só funcionará nos servidores que suportem essa versão do CDI.
 Os servidores já testados e suportados são:
 - Glassfish 4
 - WildFly
 - Tomcat 7 (+ jars do Weld 2.0)
 - Jetty 8  (+ jars do Weld 2.0)
 
-Descrever aqui a lista de dependências do vraptor, lista de jars, utilidade, etc.
+### Logging
+
+Utilizamos o SLF4J (Simple Logging Facade for Java) para imprimir os logs dos eventos internos. SLF4J pode direcionar o logging para vários frameworks de logging como NOP, Simple, log4j e JDK Logging. Para configurar o logging você precisa adicionar no seu classpath o jar `slf4j-api.jar` juntamente com o jar de binding que você escolher. Veja mais sobre o assunto na <a href="http://www.slf4j.org/manual.html">documentação do SLF4J</a>.
