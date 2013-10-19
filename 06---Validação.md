@@ -17,7 +17,9 @@ public void cadastrar(@NotNull @Valid Cliente cliente) {
 
 ###Dependências
 
-Para ativar a validação é necessário ter no _classpath_ alguma implementação para o Bean Validator. Se você optar por usar o Hibernate validator em seu projeto maven, basta incluir no _classpath_ o artefato:
+Para ativar a validação é necessário ter no _classpath_ alguma implementação para o Bean Validator.
+
+Se você estiver usando um _servidor de aplicações_ como Wildfly ou Glassfish, você não precisa adicionar nenhuma dependência. Porém se você usar apenas um _servlet container_, é necessário adicionar o Hibernate validator em seu projeto maven, basta incluir no _classpath_ o artefato:
 
 ```xml
 <dependency>
