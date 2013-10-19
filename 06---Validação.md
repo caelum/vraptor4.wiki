@@ -27,6 +27,18 @@ Para ativar a validação é necessário ter no _classpath_ alguma implementaç�
 </dependency>
 ```
 
+E adicionar o arquivo abaixo, para indicar ao CDI que o VRaptor irá se encarregar da validação.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<validation-config xmlns="http://jboss.org/xml/ns/javax/validation/configuration"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://jboss.org/xml/ns/javax/validation/configuration validation-configuration-1.1.xsd"
+        version="1.1">
+    <executable-validation enabled="false"/>
+</validation-config>
+```
+
 ###Criando validações customizadas
 
 Com o Bean Validator você pode criar anotações com suas validações customizadas. Se você quer, por exemplo, validar se o login de um usuário já está em uso, basta criar o código abaixo:
