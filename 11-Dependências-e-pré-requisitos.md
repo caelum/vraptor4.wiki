@@ -8,3 +8,23 @@ Os servidores já testados e suportados são:
 ### Logging
 
 Utilizamos o SLF4J (Simple Logging Facade for Java) para imprimir os logs dos eventos internos. SLF4J pode direcionar o logging para vários frameworks de logging como NOP, Simple, log4j e JDK Logging. Para configurar o logging você precisa adicionar no seu classpath o jar `slf4j-api.jar` juntamente com o jar de binding que você escolher. Veja mais sobre o assunto na <a href="http://www.slf4j.org/manual.html">documentação do SLF4J</a>.
+
+### XStream e Gson
+
+São utililizadas para serialização e deserialização XML e JSON respectivamente. Ambas são opcionais. Ou seja, se você não usar os recursos de serialização e deserialização, você pode removê-los do classpath.
+
+### Bean Validation
+
+TODO
+
+### Joda-time
+
+TODO
+
+### Paranamer
+
+TODO
+
+### Commons-fileupload
+
+TODO
