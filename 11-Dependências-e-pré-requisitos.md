@@ -5,6 +5,21 @@ Os servidores já testados e suportados são:
 - Tomcat 7 (+ jars do Weld 2.0)
 - Jetty 8  (+ jars do Weld 2.0)
 
+### Maven
+
+O VRaptor 4 usa como padrão o Maven para gerenciar as dependências. Com isso basta você adicionar o artefato do vraptor como dependência, e o Maven irá se encarregar de fazer o download de todas as dependências.
+
+Para isso a estrutura do projeto é um pouco diferente da estrutura convencional usada pelas IDEs. No entanto quando o projeto é empacotado, o Maven irá gerar a estrutura padrão de um WAR.
+
+<pre>
+Local Maven           Descrição                            Local no pacote WAR
+src/main/java         fontes Java                          /WEB-INF/classes
+src/main/resources    arquivos de configuração             /WEB-INF/classes
+src/main/webapp       arquivos web                         /
+src/test/java         fontes Java para testes              - ignorado -
+src/test/resources    arquivos de config. para testes      - ignorado -
+</pre>
+
 ### Logging
 
 Utilizamos o SLF4J (Simple Logging Facade for Java) para imprimir os logs dos eventos internos. SLF4J pode direcionar o logging para vários frameworks de logging como NOP, Simple, log4j e JDK Logging. Para configurar o logging você precisa adicionar no seu classpath o jar `slf4j-api.jar` juntamente com o jar de binding que você escolher. Veja mais sobre o assunto na <a href="http://www.slf4j.org/manual.html">documentação do SLF4J</a>.
