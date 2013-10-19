@@ -17,14 +17,10 @@ São utililizadas para serialização e deserialização XML e JSON respectivame
 
 TODO
 
-### Joda-time
-
-TODO
-
 ### Paranamer
 
 TODO
 
 ### Commons-fileupload
 
-TODO
+Dependência opcional utilizada apenas se sua aplicação possui funcionalidade de upload de arquivos. Para adicionar o `commons-fileupload` é necessário adicionar também o `commons-io` no classpath.
