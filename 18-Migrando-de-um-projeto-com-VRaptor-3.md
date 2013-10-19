@@ -37,6 +37,8 @@ A interface `Validator` foi alterada de pacote, e agora está localizada em `br.
 
 ###Converters
 
+Os converters localizados agora fazem parte do pacote padrão, e são registrados automaticamente.
+
 Os converters sofreram alterações, e agora não recebem mais o objeto `ResourceBundle` no método `convert`. Se você precisa usar algo baseado no `Locale`, você deve injetá-lo no construtor.
 
 A interface Converter foi alterada de pacote, e agora está localizada em br.com.caelum.vraptor.converter.Converter.
