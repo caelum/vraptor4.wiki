@@ -19,6 +19,20 @@ A maior alteração do VRaptor é de usar o CDI (Context Dependency Injection). 
 
 O CDI **exige** que cada classe possua o construtor padrão (sem argumentos). Sendo assim você deverá adicionar o construtor padrão em todos os componentes. E o construtor onde serão injetados os componentes deve possuir a anotação `@Inject`.
 
+###Eventos de inicialização
+
+No VRaptor 3, quando você anotava um componente com `@ApplicationScoped`, o código era executado na inicialização do sistema. Com o uso do CDI, agora é necessário usar a anotação `@Observes`:
+
+```java
+@ApplicationScoped
+public class PrintLog {
+
+    public void whenApplicationStarts(@Observes ServletContext context) {
+        logger.info("My application is UP");
+    }
+}
+```
+
 ###Alterações em assinaturas de métodos e classes
 
 Muitas classes internas foram atualizadas ou removidas. Se você sobrescreveu algum comportamento interno do VRaptor, verifique em nossa _api docs_ as novas assinaturas.
