@@ -118,7 +118,7 @@ public class ClienteController {
 
 ### Disparando eventos
 
-Para disparar eventos você pode usar as anotações `@Observes` e `@Disposes`, que são usadas quando um evento inicia e quando um evento termina, respectivamente.
+Para disparar eventos você pode usar a anotação `@Observes`, que é usada quando um evento inicia.
 
 Se você quiser, por exemplo, imprimir uma mensagem na inicialização da aplicação, você pode fazer o seguinte código:
 
