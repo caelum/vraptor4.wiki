@@ -67,7 +67,7 @@ Os escopos implementados são:
 
 Você pode pesquisar mais sobre os escopos do CDI aqui: http://docs.oracle.com/javaee/7/tutorial/doc/cdi-basic008.htm
 
-###ComponentFactory
+###Fabricando componentes
 
 Muitas vezes você quer receber como dependência da sua classe alguma classe que não é do seu projeto, como por exemplo uma Session do Hibernate ou um EntityManager da JPA.
 
@@ -114,6 +114,21 @@ public class ClienteController {
         this.dao.adiciona(cliente);
     }
 }
+```
+
+### Disparando eventos
+
+Para disparar eventos você pode usar as anotações `@Observes` e `@Disposes`, que são usadas quando um evento inicia e quando um evento termina, respectivamente.
+
+Se você quiser, por exemplo, imprimir uma mensagem na inicialização da aplicação, você pode fazer o seguinte código:
+
+```java
+@ApplicationScoped
+public class PrintLog {
+
+    public void observesContext(@Observes ServletContext context) {
+        System.out.println("My application is UP");
+    }
 ```
 
 ### Sobrescrevendo componentes
