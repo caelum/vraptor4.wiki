@@ -309,14 +309,28 @@ Para fazer isso, podemos definir prioridades para os `@Paths`, assim o VRaptor v
 @Controller
 public class PostController {
 
-  @Get
-  @Path(value = "/post/{post.autor}", priority=Path.LOW)
-  public void mostra(Post post) { ... }
+    @Get
+    @Path(value = "/post/{post.autor}", priority=Path.LOW)
+    public void mostra(Post post) {
+       ... 
+    }
 
-  @Get
-  @Path(value = "/post/atual", priority=Path.HIGH)
-  public void atual() { ... }
+    @Get
+    @Path(value = "/post/atual", priority=Path.HIGH)
+    public void atual() {
+        ...
+    }
 }
 ```
 
 Assim, o path `/post/atual` vai ser testado antes do `/post/{post.autor}`, e o VRaptor vai fazer o que a gente gostaria que ele fizesse. Você não precisa definir prioridades se tivermos as uris: `/post/{post.id}` e `/post/atual`, pois na `/post/{post.id}` o vraptor só vai aceitar números.
+
+###Paths com headers
+
+Você também pode injetar HTTP-Headers na sua lógica usando a anotação `HeaderParam`:
+
+```java
+public void profile(@HeaderParam('X-Auth-User') username) {
+    ...
+}
+```
