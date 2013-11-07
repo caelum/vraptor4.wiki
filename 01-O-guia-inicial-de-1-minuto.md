@@ -1,6 +1,6 @@
 ### Começando um projeto
 
-Você pode começar seu projeto a partir do `vraptor-blank-project`, que contém as dependências necessárias e a configuração no `web.xml`. Ele pode ser baixado no <a href="https://bintray.com/caelum/VRaptor4/br.com.caelum.vraptor/vraptor-4.0.0-beta-2/files">repositório de binários</a> do VRaptor e importado como projeto Maven na sua IDE preferida.
+Você pode começar seu projeto a partir do `vraptor-blank-project`, que contém as dependências necessárias e a configuração no `web.xml`. Ele pode ser baixado no <a href="https://bintray.com/caelum/VRaptor4/br.com.caelum.vraptor/vraptor-4.0.0-beta-3/files">repositório de binários</a> do VRaptor e importado como projeto Maven na sua IDE preferida.
 
 Se você quiser usar o Maven, você pode adicionar o artefato do VRaptor como dependência no seu `pom.xml`:
 
@@ -8,7 +8,7 @@ Se você quiser usar o Maven, você pode adicionar o artefato do VRaptor como de
 <dependency>
     <groupId>br.com.caelum</groupId>
     <artifactId>vraptor</artifactId>
-    <version>4.0.0-beta-2</version> <!--or the latest version-->
+    <version>4.0.0-beta-3</version> <!--or the latest version-->
 </dependency>
 ```
 
