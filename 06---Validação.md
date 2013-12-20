@@ -29,7 +29,7 @@ Se você estiver usando um _servidor de aplicações_ como Wildfly ou Glassfish,
 </dependency>
 ```
 
-E adicionar o arquivo abaixo, para indicar ao CDI que o VRaptor irá se encarregar da validação.
+É necessário também indicar ao CDI para não validar os métodos automaticamente. Para isso adicione o arquivo <code>META-INF/validation.xml</code> com o segunte conteúdo:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
