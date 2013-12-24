@@ -45,6 +45,44 @@ A maioria dos projetos preferem usar o *log4j* como implementação de logging. 
 </dependency>
 ```
 
+Incluir um arquivo de configuração chamado `log4j.xml` na pasta de `src/main/resources` do projeto, por exemplo:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
+<log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+	<appender name="stdout" class="org.apache.log4j.ConsoleAppender">
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="%d{HH:mm:ss,SSS} %5p [%-20c{1}] %m%n" />
+		</layout>
+	</appender>
+	<category name="org.vraptor">
+		<priority value="INFO" />
+		<appender-ref ref="stdout" />
+	</category>
+	<category name="br.com.caelum.vraptor">
+		<priority value="DEBUG" />
+		<appender-ref ref="stdout" />
+	</category>
+	<category name="com.thoughtworks">
+		<priority value="INFO" />
+		<appender-ref ref="stdout" />
+	</category>
+	<category name="org.springframework">
+		<priority value="INFO" />
+		<appender-ref ref="stdout" />
+	</category>
+	<category name="org.hibernate">
+		<priority value="INFO" />
+		<appender-ref ref="stdout" />
+	</category>
+	<category name="com.mchange">
+		<priority value="INFO" />
+		<appender-ref ref="stdout" />
+	</category>
+</log4j:configuration>
+```
+
 ### XStream e Gson
 
 São utililizadas para serialização e deserialização XML e JSON respectivamente. Ambas são opcionais. Ou seja, se você não usar os recursos de serialização e deserialização, você pode removê-los do classpath.
