@@ -9,6 +9,9 @@ Se você estiver usando um Servlet Container como o Jetty ou o Tomcat, você pre
    <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class> 
 </listener> 
 ```
+
+**Atenção**: ao escolher um Application Server, verifique se a versão é compatível com o Java EE 7 Full ou Web Profile. Atualmente o Glassfish 4 e Wildfly 8 possuem suporte ao Java EE 7.
+
 ### Beans.xml
 
 Como agora o VRaptor usa o CDI como container, para ele conseguir escanear suas classes você precisa adicionar o arquivo `beans.xml` dentro da pasta `META-INF/beans.xml` de seu projeto. Se você usa maven, adicione em `/src/main/resources/META-INF`. Você pode usar como exemplo o arquivo [beans.xml do nosso blank-project](https://github.com/caelum/vraptor4/blob/master/vraptor-blank-project/src/main/resources/META-INF/beans.xml).
