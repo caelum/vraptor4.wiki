@@ -76,6 +76,10 @@ Nós removemos todos os antigos scopos do core do vraptor. No lugar deles, você
 
 Uma alternativa simples para migrar os escopos é fazer um replace de `br.com.caelum.vraptor.ioc` para `javax.enterprise.context` nos imports.
 
+###Fabricando de componentes
+
+A interface `ComponentFactory` não existe mais. Desta forma você deve usar o `@Produces` do CDI. Veja mais no capítulo de componentes.
+
 ###Sobrescrevendo componentes
 
 No VRaptor3 para sobrescrever os componentes era necessario apenas implementar ou estender a interface ou classe do componente. Por limitações no CDI é necessário agora anotar a sua classe com `@Specializes`.
