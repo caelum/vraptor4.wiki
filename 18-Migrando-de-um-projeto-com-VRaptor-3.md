@@ -106,10 +106,6 @@ Você vai chamar diretamente o `getString` do bundle:
 bundle.getString("key");
 ```
 
-### Novo modelo de interceptor sem Interface
-
-Ver no capítulo de interceptores.
-
 ###LinkTo
 
 A funcionalidade LinkTo foi atualizada e agora suporta o uso de métodos nas chamadas. Sendo assim você deve converter todas as chamadas de `${linkTo[Controller].metodo[0, 1]}` para `${linkTo[Controller].metodo(0, 1)}`. Veja mais informações no capítulo sobre Views.
