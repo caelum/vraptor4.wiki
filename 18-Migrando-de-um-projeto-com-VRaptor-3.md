@@ -56,7 +56,7 @@ As classes filhas de `Message` foram alteradas. A classe `ValidationMessage` ago
 
 ###Converters
 
-Os converters localizados agora fazem parte do pacote padrão, e são registrados automaticamente.
+Os converters localizados agora fazem parte do pacote padrão, e são registrados automaticamente. Portanto se você tiver a declaração do pacote `br.com.caelum.vraptor.converter.l10` no seu web.xml, remova-o.
 
 Os converters sofreram alterações, e agora não recebem mais o objeto `ResourceBundle` no método `convert`. Se você precisa usar algo baseado no `Locale`, você deve injetá-lo no construtor.
 
