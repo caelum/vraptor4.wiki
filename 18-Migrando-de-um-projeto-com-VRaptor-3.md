@@ -52,6 +52,8 @@ A validação fluente foi removida, e agora você pode usar o Bean Validation. P
 
 A interface `Validator` foi alterada de pacote, e agora está localizada em `br.com.caelum.vraptor.validator.Validator`.
 
+As classes filhas de `Message` foram alteradas. A classe `ValidationMessage` agora é `SimpleMessage` e o construtor foi alterado para `SimpleMessage(String param, String message, Object... params)`, mantendo assim compatibilidade com as demais implementações.
+
 ###Converters
 
 Os converters localizados agora fazem parte do pacote padrão, e são registrados automaticamente.
