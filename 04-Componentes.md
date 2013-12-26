@@ -100,7 +100,7 @@ Você pode também adicionar os listeners `@PostConstruct`, `@PreDestroy` e `@Di
 O VRaptor utiliza o CDI para controlar o que é necessário para instanciar cada um de seus componentes e recursos. Sendo assim, os dois exemplos anteriores permitem que quaisquer um dos seus recursos ou componentes recebam um `ClienteDao` em seu construtor, por exemplo:
 
 ```java
-@RequestScoped
+@Controller
 public class ClienteController {
     private ClienteDao dao;
 
