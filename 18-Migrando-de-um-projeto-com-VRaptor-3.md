@@ -72,6 +72,12 @@ Nós removemos todos os antigos scopos do core do vraptor. No lugar deles, você
 @javax.enterprise.context.Dependent
 ```
 
+Uma alternativa simples para migrar os escopos é fazer um replace de `br.com.caelum.vraptor.ioc` para `javax.enterprise.context` nos imports.
+
+###Sobrescrevendo componentes
+
+No VRaptor3 para sobrescrever os componentes era necessario apenas implementar ou estender a interface ou classe do componente. Por limitações no CDI é necessário agora anotar a sua classe com `@Specializes`.
+
 ###@Resource substituído pelo @Controller
 
 A anotação `@Resource` foi substituída pela anotação `@Controller` e possui o mesmo efeito.
