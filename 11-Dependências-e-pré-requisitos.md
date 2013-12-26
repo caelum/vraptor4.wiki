@@ -56,30 +56,11 @@ Incluir um arquivo de configuração chamado `log4j.xml` na pasta de `src/main/r
 			<param name="ConversionPattern" value="%d{HH:mm:ss,SSS} %5p [%-20c{1}] %m%n" />
 		</layout>
 	</appender>
-	<category name="org.vraptor">
-		<priority value="INFO" />
-		<appender-ref ref="stdout" />
-	</category>
 	<category name="br.com.caelum.vraptor">
 		<priority value="DEBUG" />
 		<appender-ref ref="stdout" />
 	</category>
-	<category name="com.thoughtworks">
-		<priority value="INFO" />
-		<appender-ref ref="stdout" />
-	</category>
-	<category name="org.springframework">
-		<priority value="INFO" />
-		<appender-ref ref="stdout" />
-	</category>
-	<category name="org.hibernate">
-		<priority value="INFO" />
-		<appender-ref ref="stdout" />
-	</category>
-	<category name="com.mchange">
-		<priority value="INFO" />
-		<appender-ref ref="stdout" />
-	</category>
+	<!-- incluir outras definições aqui -->
 </log4j:configuration>
 ```
 
