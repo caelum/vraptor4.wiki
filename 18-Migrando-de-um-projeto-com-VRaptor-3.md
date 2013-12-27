@@ -116,6 +116,8 @@ bundle.getString("key");
 
 A funcionalidade LinkTo foi atualizada e agora suporta o uso de métodos nas chamadas. Sendo assim você deve converter todas as chamadas de `${linkTo[Controller].metodo[0, 1]}` para `${linkTo[Controller].metodo(0, 1)}`. Veja mais informações no capítulo sobre Views.
 
+Pra facilitar a migração deixamos um `.sh` [aqui](https://gist.github.com/rponte/7546377), que você pode baixar e executar um sed de atualização da sintaxe (para linux e mac, em breve faremos algo pra windows).
+
 ###Serialização e deserialização
 
 Para seguir com a especificação do HTML5, todas as datas usadas na serialização e deserialização usam o formato ISO8601.
