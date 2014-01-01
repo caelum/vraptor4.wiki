@@ -1,9 +1,15 @@
 O VRaptor 4 depende do JDK 1.7 e do CDI 1.1, portanto só funcionará nos servidores que suportem essa versão do CDI.
 Os servidores já testados e suportados são:
 - Glassfish 4
-- WildFly
+- WildFly 8.0
 - Tomcat 7 (+ jars do Weld 2.0)
 - Jetty 8  (+ jars do Weld 2.0)
+
+> O Wildfly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
+
+```xml
+allow-non-standard-wrappers="true"
+```
 
 ### Maven
 
