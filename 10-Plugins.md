@@ -14,15 +14,15 @@ https://github.com/caelum/vraptor-jpa
 
 ###VRaptor Hibernate
 
-Para a versão do Hibernate 4.
+Se você usa o Hibernate 4, você pode usar o plugin vraptor-hibernate.
 
-https://github.com/garcia-jj/vraptor-plugin-hibernate4
+https://github.com/caelum/vraptor-hibernate
 
 ```xml
 <dependency>
     <groupId>br.com.caelum.vraptor</groupId>
-    <artifactId>vraptor-plugin-hibernate4</artifactId>
-    <version>1.0.0</version> <!-- ou a última versão disponível -->
+    <artifactId>vraptor-hibernate</artifactId>
+    <version>4.0.0</version> <!-- ou a última versão disponível -->
 </dependency>
 ```
 
