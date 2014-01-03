@@ -38,18 +38,6 @@ https://github.com/caelum/vraptor-simplemail
 </dependency>
 ```
 
-###Environment
-
-https://github.com/caelum/vraptor-environment
-
-```xml
-<dependency>
-    <groupId>br.com.caelum.vraptor</groupId>
-    <artifactId>vraptor-environment</artifactId>
-    <version>1.0.0</version> <!-- ou a última versão disponível -->
-</dependency>
-```
-
 ###VRaptor contrib
 
 https://github.com/caelum/vraptor-contrib
