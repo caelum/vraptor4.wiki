@@ -133,7 +133,9 @@ public class PrintLog {
 
 ### Sobrescrevendo componentes
 
-A maioria dos comportamentos e convenções do VRaptor são personalizáveis. E a forma de personalizar é bem fácil: criar um componente que implementa uma das interfaces internas do VRaptor e anotá-las com `@Specializes`. Ao fazer isso, o VRaptor vai usar a implementação personalizada ao invés da padrão.
+A maioria dos comportamentos e convenções do VRaptor são personalizáveis. E a forma de personalizar é bem fácil: criar um componente que estende uma das classes internas do VRaptor e anotá-las com `@Specializes`. Ao fazer isso, o VRaptor vai usar a implementação personalizada ao invés da padrão.
+
+Caso você quiser implementar alguma interface basta você usar a anotação `@Priority(Interceptor.Priority.LIBRARY_BEFORE + 10)`.
 
 ###Mudando a view renderizada por padrão
 
