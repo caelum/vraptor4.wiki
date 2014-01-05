@@ -58,12 +58,11 @@ public class HibernateControl {
 
 Os escopos implementados são:
 
-* @RequestScoped - o componente é o mesmo durante uma requisição.
-* @SessionScoped - o componente é o mesmo durante uma http session.
 * @ApplicationScoped - component é um singleton, apenas um por aplicação.
-* @PrototypeScoped - component é instanciado sempre que requisitado.
-* @Dependent - o escopo varia conforme o componente chamar este componente.
+* @SessionScoped - o componente é o mesmo durante uma http session.
 * @ConversationScoped - a instância do componente é mantida durante uma conversation.
+* @RequestScoped - o componente é o mesmo durante uma requisição.
+* @Dependent - component é instanciado sempre que requisitado.
 
 Você pode pesquisar mais sobre os escopos do CDI aqui: http://docs.oracle.com/javaee/7/tutorial/doc/cdi-basic008.htm
 
