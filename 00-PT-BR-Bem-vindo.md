@@ -1,12 +1,10 @@
 # Bem-vindo
 
-O VRaptor é um framework de alta produtividade e desenvolvimento rápido e fácil para sistemas Web em Java. E tudo isso incentivando as boas práticas de desenvolvimento!
+O VRaptor é um framework de alta produtividade e desenvolvimento rápido e fácil para sistemas Web em Java. E tudo isso incentivando as boas práticas de desenvolvimento.
 
-É um framework MVC _opensource_ e brasileiro com uma grande comunidade de desenvolvedores e usuários e com documentação em português!
+É um framework MVC _opensource_ e brasileiro com uma grande comunidade de desenvolvedores e usuários e com documentação em português. A nova versão (4.x) foi quase totalmente reescrita, e agora se tornou ainda mais simples de usar do que antes.
 
-A nova versão (4.x) foi quase totalmente reescrita, e agora se tornou ainda mais simples de usar do que antes! 
-
-Dentre as principais novidades, o VRaptor 4 agora conta com amplo suporte as especificações Java EE 7, tendo o [CDI 1.1](http://www.cdi-spec.org/) como _container_ interno e usando [Weld 2](http://weld.cdi-spec.org/) como implementação.
+Dentre as principais novidades, o VRaptor 4 agora conta com amplo suporte as especificações Java EE 7, tendo o [CDI 1.1](http://www.cdi-spec.org/). Você pode usá-lo com um mínimo de dependências em um Application Server, ou em um Servlet Container bastando incluir uma implementação de CDI.
 
 Siga a Documentação de Referência:
 
@@ -24,7 +22,7 @@ Siga a Documentação de Referência:
 
 ### <a name="requisito"/>Requisitos
 
-Antes de mais nada é preciso possuir um ambiente [Java 7 (JDK 1.7)](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) e suporte ao [CDI 1.1](http://www.cdi-spec.org/).
+Para começar o desenvolvimento é preciso possuir um ambiente [Java 7 (JDK 1.7)](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) e suporte ao [CDI 1.1](http://www.cdi-spec.org/).
 
 Atualmente, pode-se usar os seguintes Servidores de Aplicação:
 - Glassfish 4+
