@@ -28,23 +28,25 @@ Atualmente, pode-se usar os seguintes Servidores de Aplicação:
 - Glassfish 4+
 - WildFly 8+
 
-> ATENÇÃO! O WildFly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
-
-> ```xml
->   allow-non-standard-wrappers="true"
-> ```
-
 Ou os seguintes Servlet Containers:
 - Tomcat 7+ 
 - Jetty 8+
 
 > ATENÇÃO! Ao usar um Servlet Container, é preciso adicionar os jars do Weld 2.x, além do seguinte listener em seu web.xml:
 
-```xml
-	<listener>
-		<listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
-	</listener>
-```
+> ```xml
+> 	<listener>
+> 		<listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
+> 	</listener>
+> ```
+
+> ATENÇÃO! O WildFly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
+
+> ```xml
+>   allow-non-standard-wrappers="true"
+> ```
+
+
 
 ### <a name="primeiroprojeto"/>Desenvolvendo seu primeiro projeto com VRaptor =)
 
