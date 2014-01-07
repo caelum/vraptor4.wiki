@@ -2,7 +2,7 @@ Plugins são complementos ao VRaptor. Eles são úteis para situações como ace
 
 ###VRaptor JPA
 
-https://github.com/caelum/vraptor-jpa
+Para usá-lo basta você copiar o jar para a sua aplicação, ou declarar o plugin como dependência do Maven conforme o trecho abaixo.
 
 ```xml
 <dependency>
@@ -12,11 +12,13 @@ https://github.com/caelum/vraptor-jpa
 </dependency>
 ```
 
+É importante que a `persistence unit` chame-se `default`, e que o persistence.xml esteja no diretório `WEB-INF`.
+
+Plugin no Gihub: https://github.com/caelum/vraptor-jpa
+
 ###VRaptor Hibernate
 
-Se você usa o Hibernate 4, você pode usar o plugin vraptor-hibernate.
-
-https://github.com/caelum/vraptor-hibernate
+Se você usa o Hibernate 4, você pode usar o plugin vraptor-hibernate. Você pode adicioná-lo em seu projeto Maven conforme o trecho abaixo, ou copiar manualmente o jar para seu projeto.
 
 ```xml
 <dependency>
@@ -25,6 +27,8 @@ https://github.com/caelum/vraptor-hibernate
     <version>4.0.0</version> <!-- ou a última versão disponível -->
 </dependency>
 ```
+
+Plugin no Gihub: https://github.com/caelum/vraptor-hibernate
 
 ###Simple mail
 
