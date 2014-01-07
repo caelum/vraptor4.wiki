@@ -47,8 +47,6 @@ Ou os seguintes Servlet Containers:
 >   allow-non-standard-wrappers="true"
 > ```
 
-
-
 ### <a name="primeiroprojeto"/>Desenvolvendo seu primeiro projeto com VRaptor =)
 
 Antes de mais nada, é preciso dizer que a maneira mais simples de se trabalhar é utilizando [Maven](http://pt.wikipedia.org/wiki/Apache_Maven), seja via linha de comando, ou via interface gráfica de sua IDE favorita.
@@ -62,7 +60,20 @@ Portanto siga um dos tutoriais abaixo, de sua preferência, para desenvolver seu
 
 #### <a name="maven"/>Desenvolvendo com Maven
 
-//Tutorial Olá Mundo com Maven + Configuração e Download do vraptor4-blank-maven
+Desenvolver com o Maven é a opção mais simples, pois ele irá gerenciar todas as dependências para você. No entanto é importante que você tenha um conhecimento básico de Maven.
+
+Você pode baixar da área de downloads o projeto `vraptor-blank-project`. Ele possui já toda a estrutura pronta para usar com as dependências declaradas no `pom.xml`. Todas as IDEs mais modernas já possuem suporte nativo ao Maven, então basta você importar o projeto na sua IDE preferida e iniciar o projeto.
+
+Você também pode criar um projeto novo usando o archetype `maven-archetype-webapp`. Depois do projeto criado, basta adicionar a seguinte dependência no seu projeto:
+
+```xml
+<dependency>
+    <groupId>br.com.caelum</groupId>
+    <artifactId>vraptor</artifactId>
+    <version>4.0.0-beta-3</version> <!--or the latest version-->
+</dependency>
+```
+
 
 #### <a name="eclipse"/>Desenvolvendo com Eclipse Kepler+
 
