@@ -30,9 +30,9 @@ Atualmente, pode-se usar os seguintes Servidores de Aplicação:
 
 > ATENÇÃO! O WildFly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
 
-```xml
-  allow-non-standard-wrappers="true"
-```
+> ```xml
+>   allow-non-standard-wrappers="true"
+> ```
 
 Ou os seguintes Servlet Containers:
 - Tomcat 7+ 
