@@ -81,18 +81,18 @@ no diretório com o nome do ambiente, ele será carregado no diretório root (do
 
 Você também consegue injetar suas configurações programaticamente usando o `@Property`, por exemplo:
 
-```java		
-    import br.com.caelum.vraptor.environment.Environment;
+```java
+import br.com.caelum.vraptor.environment.Environment;
 
-    @Controller
-    public class myController {
+@Controller
+public class myController {
 
-        @Inject @Property("email") private String email;
+    @Inject @Property("email") private String email;
 
-        public void sendMail(String email) {
-            sender.sendMailTo(email);
-        }
+    public void sendMail(String email) {
+        sender.sendMailTo(email);
     }
+}
 ```
 
 Neste caso, se o seu environment estiver com valor `DEVELOPMENT`, vai injetar o valor que corresponde a chave *email* do arquivo `development.properties`, se estiver com `PRODUCTION` do `production.properties` e assim por diante. Dessa forma você não precisa dos ifs como: `if(environment.isDevelopment()) {...}` em seu código.
@@ -100,15 +100,15 @@ Neste caso, se o seu environment estiver com valor `DEVELOPMENT`, vai injetar o 
 Outra facilidade, é que se o nome da chave for o mesmo nome do field injetado, como em nosso caso com a chave *email*, você pode deixar apenas o `@Property` que o nome será inferido. Seu controller ficaria assim:
 
 ```java		
-    import br.com.caelum.vraptor.environment.Environment;
+import br.com.caelum.vraptor.environment.Environment;
 
-    @Controller
-    public class myController {
+@Controller
+public class myController {
 
-        @Inject @Property private String email;
+    @Inject @Property private String email;
 
-        public void sendMail(String email) {
-            sender.sendMailTo(email);
-        }
+    public void sendMail(String email) {
+        sender.sendMailTo(email);
     }
+}
 ```
