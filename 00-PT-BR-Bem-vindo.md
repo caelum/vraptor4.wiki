@@ -76,11 +76,11 @@ Você também pode criar um projeto novo usando o archetype `maven-archetype-web
 
 #### <a name="eclipse"/>Desenvolvendo com Eclipse Kepler+
 
----
+// Configuração e Download do vraptor4-blank-netbeans
 
 #### <a name="netbeans"/> Desenvolvendo com Netbeans 7.4+
 
----
+// Configuração e Download do vraptor4-blank-netbeans
 
 ## <a name="situar"/>Aprendendo a se situar
 
