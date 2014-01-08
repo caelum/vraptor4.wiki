@@ -15,7 +15,6 @@ Siga a Documentação de Referência:
     2. [Desenvolvendo com Eclipse Kepler+](#eclipse)
     3. [Desenvolvendo com NetBeans 7.4+](#netbeans)
 2. [Aprendendo a se situar](#situar)
-3. [Pronto para saber mais?](#sabermais)
 
 
 ## <a name="inicio"/>Para começar
@@ -77,16 +76,12 @@ Você também pode criar um projeto novo usando o archetype `maven-archetype-web
 
 #### <a name="eclipse"/>Desenvolvendo com Eclipse Kepler+
 
-//Tutorial Olá Mundo com Eclipse + Configuração e Download do vraptor4-blank-eclipse
+---
 
 #### <a name="netbeans"/> Desenvolvendo com Netbeans 7.4+
 
-//Tutorial Olá Mundo com Netbeans + Configuração e Download do vraptor4-blank-netbeans
+---
 
 ## <a name="situar"/>Aprendendo a se situar
 
 //Explicação leve e resumida de como o VRaptor funciona internamente e suas convenções
-
-## <a name="sabermais"/>Pronto para saber mais?
-
-//Disponibilizar links para saber mais sobre Componentes, Rest, Interceptadores, etc + Configuração e Download do musicjungle
