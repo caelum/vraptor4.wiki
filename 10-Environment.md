@@ -58,7 +58,7 @@ public class myController {
 	<p>Você está no ambiente de teste. Suas ações aqui não afetarão o sistema.</p>
 </c:if>
 
-Enviando e-mail para: ${env.get('email_de_teste')}
+Enviando e-mail para: ${environment.get('email_de_teste')}
 ```
 		
 # Acessando arquivos de configuração de acordo com o environment
