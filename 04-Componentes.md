@@ -66,6 +66,13 @@ Os escopos implementados são:
 
 Você pode pesquisar mais sobre os escopos do CDI aqui: http://docs.oracle.com/javaee/7/tutorial/doc/cdi-basic008.htm
 
+> Atenção: caso você queira que algum componente esteja disponível na view, é necessário anotar o componente com `@Named` definindo o nome exposto na JSP. No exemplo abaixo a classe será exposta como `user` e estará disponível na view.
+
+```java
+@Name(name="user")
+public void User {}
+```
+
 ###Fabricando componentes
 
 Muitas vezes você quer receber como dependência da sua classe alguma classe que não é do seu projeto, como por exemplo uma Session do Hibernate ou um EntityManager da JPA.
