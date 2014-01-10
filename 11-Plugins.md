@@ -42,6 +42,20 @@ https://github.com/caelum/vraptor-simplemail
 </dependency>
 ```
 
+###Vrapto Shiro
+
+O Vraptor Apache Shiro Plugin provê suporte a autenticação, autorização, criptografia e gerenciamento de sessão, via Apache Shiro, que é um framework leve, porém, poderoso, sendo ideal tanto para pequenos projetos como para projetos corporativos.
+
+https://github.com/dipold/vraptor-shiro
+
+```xml
+<dependency>
+    <groupId>br.com.caelum.vraptor</groupId>
+    <artifactId>vraptor-shiro</artifactId>
+    <version>4.0.0-beta-1</version> <!-- ou a última versão disponível -->
+</dependency>
+```
+
 ###VRaptor contrib
 
 https://github.com/caelum/vraptor-contrib
