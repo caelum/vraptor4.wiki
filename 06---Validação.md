@@ -46,6 +46,9 @@ Se você estiver usando um _servidor de aplicações_ como Wildfly ou Glassfish,
 Com o Bean Validator você pode criar anotações com suas validações customizadas. Se você quer, por exemplo, validar se o login de um usuário já está em uso, basta criar o código abaixo:
 
 ```java
+@Target({ METHOD, FIELD, ANNOTATION_TYPE, PARAMETER })
+@Retention(RUNTIME)
+@Constraint(validatedBy = LoginOkValidator.class)
 public @interface LoginAvailable {
 	String message() default "O login escolhido já existe.";
 }
