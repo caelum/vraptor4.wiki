@@ -8,7 +8,7 @@ Para usá-lo basta você copiar o jar para a sua aplicação, ou declarar o plug
 <dependency>
     <groupId>br.com.caelum.vraptor</groupId>
     <artifactId>vraptor-jpa<artifactId>
-    <version>1.0.0</version> <!-- ou a última versão disponível -->
+    <version>4.0.0</version> <!-- ou a última versão disponível -->
 </dependency>
 ```
 
@@ -38,7 +38,7 @@ https://github.com/caelum/vraptor-simplemail
 <dependency>
     <groupId>br.com.caelum.vraptor</groupId>
     <artifactId>vraptor-simplemail</artifactId>
-    <version>1.0.0</version> <!-- ou a última versão disponível -->
+    <version>4.0.0</version> <!-- ou a última versão disponível -->
 </dependency>
 ```
 
