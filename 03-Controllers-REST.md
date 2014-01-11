@@ -65,6 +65,14 @@ Infelizmente, o Java não realiza reflection em cima de parâmetros, pois esses 
 
 O VRaptor tira proveito do framework <a href="http://paranamer.codehaus.org">Paranamer</a>, que consegue tirar essa informação por meio da pré compilação ou dos dados de debug, evitando criar mais uma anotação. Alguns dos desenvolvedores do VRaptor também participam no desenvolvimento do Paranamer.
 
+Para que isso seja possível, você precisa compilar seu projeto com o parametro `-g` do `javac`, que avisa ao compilador que a classe será compilada com as informações de debug.
+
+Há também a opção de usar a anotação `@Named` nos parametros. Com isso você pode informar o nome de cada parâmetro:
+
+```java
+public void cadastrar(@Named("produto") Produto produto) {}
+```
+
 ###Escopos
 
 Por vezes você deseja compartilhar um componente entre todos os usuários, entre todas as requisições de um mesmo usuário ou a cada requisição de um usuário. Para definir em que escopo o seu componente vive, basta utilizar as anotações `@ApplicationScoped`, `@SessionScoped`, `@RequestScoped`, `@Dependent` e `@Conversation`. Caso nenhuma anotação seja utilizada, o VRaptor assume que seu componente ficará no escopo de request, isto é, você terá um novo componente a cada nova requisição.
