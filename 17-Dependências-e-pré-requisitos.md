@@ -5,19 +5,51 @@ Os servidores já testados e suportados são:
 - Tomcat 7 (+ jars do Weld 2.0)
 - Jetty 8  (+ jars do Weld 2.0)
 
-O Wildfly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
-
-```xml
-    allow-non-standard-wrappers="true"
-```
-
-ATENÇÃO! Ao usar um Servlet Container, é preciso adicionar os jars do Weld 2.x, além do seguinte listener em seu web.xml:
+Ao usar um Servlet Container como o Tomcat ou Jetty, é preciso adicionar os jars do Weld 2.x, além do seguinte listener em seu web.xml:
 
 ```xml
 <listener>
     <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
 </listener>
 ```
+
+### WildFly
+
+O Wildfly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
+
+```xml
+    allow-non-standard-wrappers="true"
+```
+
+### Jetty
+
+Para ativar os recursos do CDI no Jetty, você precisa adicionar o conteúdo abaixo no arquivo `WEB-INF/jetty-web.xml`:
+
+```xml
+<!DOCTYPE Configure PUBLIC "-//Jetty//Configure//EN" "http://www.eclipse.org/jetty/configure.dtd">
+
+<Configure id="webAppCtx" class="org.eclipse.jetty.webapp.WebAppContext">
+	<Set name="serverClasses">
+		<Array type="java.lang.String">
+			<Item>org.eclipse.jetty.servlet.ServletContextHandler.Decorator</Item>
+		</Array>
+	</Set>
+	<New id="BeanManager" class="org.eclipse.jetty.plus.jndi.Resource">
+		<Arg>
+			<Ref id="webAppCtx" />
+		</Arg>
+		<Arg>BeanManager</Arg>
+		<Arg>
+			<New class="javax.naming.Reference">
+				<Arg>javax.enterprise.inject.spi.BeanManager</Arg>
+				<Arg>org.jboss.weld.resources.ManagerObjectFactory</Arg>
+				<Arg />
+			</New>
+		</Arg>
+	</New>
+</Configure> 
+```
+
 
 ### Maven
 
