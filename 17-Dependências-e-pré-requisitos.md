@@ -5,11 +5,19 @@ Os servidores já testados e suportados são:
 - Tomcat 7 (+ jars do Weld 2.0)
 - Jetty 8  (+ jars do Weld 2.0)
 
-> O Wildfly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
+O Wildfly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
 
-> ```xml
-> allow-non-standard-wrappers="true"
-> ```
+```xml
+    allow-non-standard-wrappers="true"
+```
+
+ATENÇÃO! Ao usar um Servlet Container, é preciso adicionar os jars do Weld 2.x, além do seguinte listener em seu web.xml:
+
+```xml
+<listener>
+    <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
+</listener>
+```
 
 ### Maven
 
