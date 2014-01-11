@@ -105,7 +105,7 @@ Para o Hibernate Validator:
 <dependency>
     <groupId>org.hibernate</groupId>
     <artifactId>hibernate-validator</artifactId>
-    <version>5.1.0.Final</version>
+    <version>5.0.0.Final</version>
 </dependency>
 ```
 
