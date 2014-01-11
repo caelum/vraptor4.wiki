@@ -148,6 +148,7 @@ Caso você quiser implementar alguma interface basta você usar a anotação `@P
 Se você precisa mudar a view renderizada por padrão, ou mudar o local em que ela é procurada, basta criar a seguinte classe:
 
 ```java
+@RequestScoped
 @Specializes
 public class CustomPathResolver extends DefaultPathResolver {
 
