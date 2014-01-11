@@ -2,6 +2,8 @@
 
 Para utilizar o VRaptor é necessário possuir o JDK 7 e um Application Server ou Servlet Container que possua suporte ao Servlet 3.1.
 
+As dependências do VRaptor 4 são diferentes da versão 3. Veja mais informações na página de <a href="https://github.com/caelum/vraptor4/wiki/17-Depend%C3%AAncias-e-pr%C3%A9-requisitos">Dependências e pré-requisitos</a> para mais informações.
+
 Se você estiver usando um Servlet Container como o Jetty ou o Tomcat, você precisa configurar um listener do Weld na sua aplicação. É necessário adicionar o seguinte trecho ao web.xml:
 
 ```xml
