@@ -21,6 +21,20 @@ O Wildfly possui uma restrição para a classe `MutableResponse`. Para contornar
     allow-non-standard-wrappers="true"
 ```
 
+### Tomcat
+
+Para usar CDI no Tomcat é necessário adicionar o conteúdo abaixo no arquivo `META-INF/context.xml`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+    <Context>
+        <Resource name="BeanManager"
+            auth="Container"
+            type="javax.enterprise.inject.spi.BeanManager"
+            factory="org.jboss.weld.resources.ManagerObjectFactory" />
+</Context>
+```
+
 ### Jetty
 
 Para ativar os recursos do CDI no Jetty, você precisa adicionar o conteúdo abaixo no arquivo `WEB-INF/jetty-web.xml`:
