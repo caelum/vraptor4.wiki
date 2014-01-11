@@ -330,7 +330,8 @@ Assim, o path `/post/atual` vai ser testado antes do `/post/{post.autor}`, e o V
 Você também pode injetar HTTP-Headers na sua lógica usando a anotação `HeaderParam`:
 
 ```java
-public void profile(@HeaderParam('X-Auth-User') username) {
+public void profile(@HeaderParam("X-Auth-User") username) {
     ...
 }
 ```
+> Atenção: A anotação `@HeaderParam` possuem prioridade sobre os parâmetros da requisição. Portanto se você tem um campo no seu formulário com o mesmo nome que o parametro em `@HeaderParam`, ele será sobrescrito.
