@@ -21,30 +21,7 @@ Siga a Documentação de Referência:
 
 ### <a name="requisito"/>Requisitos
 
-Para começar o desenvolvimento é preciso possuir um ambiente [Java 7 (JDK 1.7)](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html) e suporte ao [CDI 1.1](http://www.cdi-spec.org/).
-
-Atualmente, pode-se usar os seguintes Servidores de Aplicação:
-- Glassfish 4+
-- WildFly 8+
-
-Ou os seguintes Servlet Containers:
-- Tomcat 7+ 
-- Jetty 8+
-
-> ATENÇÃO! Ao usar um Servlet Container, é preciso adicionar os jars do Weld 2.x, além do seguinte listener em seu web.xml:
-
-> ```xml
-> 	<listener>
-> 		<listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
-> 	</listener>
-> ```
-
-
-> ATENÇÃO! O WildFly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
-
-> ```xml
->   allow-non-standard-wrappers="true"
-> ```
+Veja na página de <a href="https://github.com/caelum/vraptor4/wiki/17-Depend%C3%AAncias-e-pr%C3%A9-requisitos">Dependências-e-pré-requisitos</a>.
 
 ### <a name="primeiroprojeto"/>Desenvolvendo seu primeiro projeto com VRaptor =)
 
