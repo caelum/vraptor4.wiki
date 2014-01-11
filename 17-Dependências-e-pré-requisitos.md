@@ -97,15 +97,15 @@ E para o Gson
 
 Necessário para utilizar a funcionalidade de validação. Você precisará adicionar a API `validation-api` e alguma implementação, como por exemplo, o <a href="http://www.hibernate.org/subprojects/validator.html">Hibernate Validator</a>.
 
-Se você usa um servidor de aplicações não é necessário adicionar a dependência do Bean Validation, pois já está incluído no Java EE 7.
+Se você estiver usando um _servidor de aplicações_ como Wildfly ou Glassfish, você não precisa adicionar nenhuma dependência. Porém se você usar apenas um _servlet container_, é necessário adicionar o Hibernate validator em seu projeto maven, basta incluir no _classpath_ o artefato:
 
-Para o Hibernate Validator:
+Para usar o Hibernate Validator:
 
 ```xml
 <dependency>
-    <groupId>org.hibernate</groupId>
-    <artifactId>hibernate-validator</artifactId>
-    <version>5.0.0.Final</version>
+	<groupId>org.hibernate</groupId>
+	<artifactId>hibernate-validator-cdi</artifactId>
+	<version>5.0.1.Final</version>
 </dependency>
 ```
 
