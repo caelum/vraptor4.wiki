@@ -124,10 +124,10 @@ E a classe teria que ser alterada para incluir essas chaves
 ```java
 public class Cliente {
 	@NotEmpty(message="{cliente.nome.vazio}")
-	@Size(min=10, max=50, message="cliente.nome.tamanho") 
+	@Size(min=10, max=50, message="{cliente.nome.tamanho}") 
 	private String nome;
 	
-	@Past(message="cliente.nascimento.data")
+	@Past(message="{cliente.nascimento.data}")
 	private Date nascimento;
 }
 ```
