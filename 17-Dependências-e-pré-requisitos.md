@@ -13,7 +13,7 @@ Ao usar um Servlet Container como o Tomcat ou Jetty, é preciso adicionar os jar
 </listener>
 ```
 
-### WildFly
+###WildFly
 
 O Wildfly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
 
