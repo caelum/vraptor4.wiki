@@ -4,16 +4,6 @@ Para utilizar o VRaptor é necessário possuir o JDK 7 e um Application Server o
 
 As dependências do VRaptor 4 são diferentes da versão 3. Veja mais informações na página de <a href="https://github.com/caelum/vraptor4/wiki/17-Depend%C3%AAncias-e-pr%C3%A9-requisitos">Dependências e pré-requisitos</a> para mais informações.
 
-Se você estiver usando um Servlet Container como o Jetty ou o Tomcat, você precisa configurar um listener do Weld na sua aplicação. É necessário adicionar o seguinte trecho ao web.xml:
-
-```xml
-<listener> 
-   <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class> 
-</listener> 
-```
-
-**Atenção**: ao escolher um Application Server, verifique se a versão é compatível com o Java EE 7 Full ou Web Profile. Atualmente o Glassfish 4 e Wildfly 8 possuem suporte ao Java EE 7.
-
 ### Beans.xml
 
 Como agora o VRaptor usa o CDI como container, para ele conseguir escanear suas classes você precisa adicionar o arquivo `beans.xml` dentro da pasta `META-INF/beans.xml` de seu projeto. Se você usa maven, adicione em `/src/main/resources/META-INF`. Você pode usar como exemplo o arquivo [beans.xml do nosso blank-project](https://github.com/caelum/vraptor4/blob/master/vraptor-blank-project/src/main/resources/META-INF/beans.xml).
