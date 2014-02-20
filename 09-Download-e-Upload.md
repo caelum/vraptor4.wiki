@@ -34,7 +34,7 @@ Você pode também usar a implementação `InputStreamDownload` para trabalhar d
 
 ###Upload
 
-Para ativar o suporte a upload é necessário adicionar as bibliotecas `commons-upload` e `commons-io` em seu classpath.
+Para ativar o suporte a upload é necessário adicionar as bibliotecas `commons-upload` e `commons-io` em seu classpath. Veja mais informações [aqui](https://github.com/caelum/vraptor4/wiki/17-Depend%C3%AAncias-e-pr%C3%A9-requisitos#wiki-commons-fileupload).
 
 ###Exemplo de 1 minuto: upload
 
