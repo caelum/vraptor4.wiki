@@ -84,7 +84,12 @@ validator.onErrorUsePageOf(this).list() ==> validator.onErrorUse(page()).of(this
 
 ###Mostrando os erros de validação no JSP
 
-Quando existem erros de validação, o VRaptor coloca um atributo na requisição chamado errors contendo a lista de erros, então você pode mostrá-los na sua JSP de um jeito parecido com:
+Quando existem erros de validação, o VRaptor coloca um atributo na requisição chamado `errors` contendo a lista de erros. Essa lista é representada por items chave-valor, onde temos:
+
+* <code>category</code>: representa o atributo que originou o erro, cujo valor é uma convenção para metodoController.objeto.caminho.do.atributo
+* <code>message</code>: representa a mensagem padrão da API do Bean Validation, normalmente um sufixo como: "deve estar no futuro", "não pode ser nulo", etc.
+
+E na view você pode imprimir:
 
 ```xml
 	<c:forEach var="error" items="${errors}">
@@ -96,22 +101,15 @@ Você também pode buscar por um erro somente de uma determinada categoria:
 
 ```xml
 	<input type="text" name="title" />
-	<span class="error">${errors.asMap().title} // retorna a mensagem para o campo title
+	<span class="error">${errors.grouped.title} // retorna a mensagem para o campo title
 ```
+
 
 ###Customizando as Mensagens 
 
-Quando há erros de validação, o Bean Validation anexa um atributo, do tipo lista chave-valor, na resposta da requisição, chamada <code>errors</code>. Essa lista é representada por items chave-valor, onde temos:
+Se você quiser customizar as mensagens de erros do Bean Validation você pode adicionar o arquivo  `ValidationMessages.properties` em `/src/main/resources` com as mensagens de validação.
 
-* <code>category</code>: representa o atributo que originou o erro, cujo valor é uma convenção para metodoController.objeto.atributo
-* <code>message</code>: representa a mensagem padrão da API do Bean Validation, normalmente um sufixo como: "deve estar no futuro", "não pode ser nulo", etc.
-
-
-Na maioria dos casos, queremos customizar essas mensagens com uma descrição mais amigável. 
-
-Para isso, basta adicionar o arquivo <code>ValidationMessages.properties</code> em <code>/src/main/resources</code>.
-
-Considerando o exemplo acima da classe <code>Cliente</code>, o arquivo poderia ter a seguinte estrutura para customizar as mensagens padrões:
+Considerando o exemplo acima da classe `Cliente`, o arquivo poderia ter a seguinte estrutura para customizar as mensagens padrões:
 
 ```
 cliente.nome.vazio = O nome do cliente não pode ser vazio
@@ -132,7 +130,7 @@ public class Cliente {
 }
 ```
 
-Veja que foi adicionado parâmetros afim de deixar nossas mensagens mais dinâmicas e reaproveitáveis. As possibilidades atualmente são:
+As possibilidades atualmente são:
 
 * os valores dos atributos da restrição mapeados com os nomes de atributo. Ex. <code>{min}</code> e <code>{max}</code> no caso de <code>@Size</code>
 * o atual valor a ser validado sob o nome de <code>${validatedValue}</code>
