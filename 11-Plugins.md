@@ -20,7 +20,7 @@ O plugin não possui nenhum provider. Com isso é necessário que você declare 
 <dependency>
     <groupId>org.hibernate</groupId>
     <artifactId>hibernate-entitymanager</artifactId>
-    <version>4.3.0.Final</version> <!-- Ou outra versão compatível com JPA 2 -->
+    <version>4.3.0.Final</version> <!-- Ou outra versão compatível com JPA 2.1 -->
 </dependency>
 ```
 
