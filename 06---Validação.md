@@ -17,7 +17,7 @@ public void cadastrar(@NotNull @Valid Cliente cliente) {
 
 ###Dependências
 
-Para ativar a validação é necessário ter no _classpath_ alguma implementação para o Bean Validator. Veja mais informações na página de _Dependências e pré requisitos_.
+Para ativar a validação é necessário ter no _classpath_ alguma implementação para o Bean Validator. Veja mais informações [aqui](https://github.com/caelum/vraptor4/wiki/17-Depend%C3%AAncias-e-pr%C3%A9-requisitos#wiki-bean-validation).
 
 É necessário também indicar ao CDI para não validar os métodos automaticamente. Para isso adicione o arquivo <code>META-INF/validation.xml</code> com o segunte conteúdo:
 
