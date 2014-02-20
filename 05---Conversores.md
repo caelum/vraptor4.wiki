@@ -21,6 +21,8 @@ A localização dos componentes pode ser alterada utilizando a seguinte configur
 </context-param>
 ```
 
+Ou vocẽ pode iniciar o servidor de aplicações ou servlet container com o parametro `-Duser.language=pt -Duser.region=BR`.
+
 ###Criando seu próprio converter
 
 Todos os conversores devem implementar a interface `Converter` do vraptor. A classe concreta definirá o tipo que ela é capaz de converter e será invocada com o valor do parâmetro do request e o tipo alvo.
