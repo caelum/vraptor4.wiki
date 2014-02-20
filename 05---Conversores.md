@@ -21,7 +21,7 @@ A localização dos componentes pode ser alterada utilizando a seguinte configur
 </context-param>
 ```
 
-Ou vocẽ pode iniciar o servidor de aplicações ou servlet container com o parametro `-Duser.language=pt -Duser.region=BR`.
+Ou vocẽ pode iniciar o servidor de aplicações ou servlet container com o parâmetro `-Duser.language=pt -Duser.region=BR`.
 
 ###Criando seu próprio converter
 
