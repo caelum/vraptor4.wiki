@@ -8,7 +8,7 @@ São suportados utilizando o padrão de localização da sua aplicação. `Doubl
 
 `Calendar` e `Date` são suportados por padrão usando a localização da sua aplicação.
 
-Existem conversores para os principais tipos do Joda-time como `DateTime`, `LocalDate`, `LocalDateTime` e `LocalTime`. Os conversores do Joda-time são ativados automaticamente se você tiver o joda-time no classpath.
+Existem conversores para os principais tipos do Joda-time como `DateTime`, `LocalDate`, `LocalDateTime` e `LocalTime`. Os conversores do Joda-time são ativados automaticamente se você tiver o joda-time no classpath. Mais informações [aqui](https://github.com/caelum/vraptor4/wiki/17-Depend%C3%AAncias-e-pr%C3%A9-requisitos#wiki-joda-time).
 
 ###Definindo a localização (Locale) da aplicação
 
