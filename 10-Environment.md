@@ -1,6 +1,6 @@
 Environment é uma funcionalidade do VRaptor que permite que você pode definir componentes diferentes conforme o ambiente que você está: produção, testes, desenvolvimento, etc.
 
-# Configuração
+### Configuração
 
 Em seu `web.xml`, adicione:
 
