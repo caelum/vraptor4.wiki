@@ -61,9 +61,7 @@ clientes[1].id=23 #funciona se você receber uma lista de clientes no método
 
 ###Reflection no nome dos parâmetros
 
-Infelizmente, o Java não realiza reflection em cima de parâmetros, pois esses dados não ficam disponíveis em bytecode (a não ser se compilado em debug mode, porém é algo opcional). Isso faz com que a maioria dos frameworks que precisem desse tipo de informção criem uma anotação própria para isso, o que polui muito o código (exemplo no JAX-WS, onde é comum encontrar um método como o acima com a assinatura `void add(@WebParam(name="cliente") Cliente cliente)`.
-
-O VRaptor tira proveito do framework <a href="http://paranamer.codehaus.org">Paranamer</a>, que consegue tirar essa informação por meio da pré compilação ou dos dados de debug, evitando criar mais uma anotação. Alguns dos desenvolvedores do VRaptor também participam no desenvolvimento do Paranamer.
+O VRaptor tira proveito do framework <a href="http://paranamer.codehaus.org">Paranamer</a>, que consegue extrair essa informação por meio dos dados de debug. Alguns dos desenvolvedores do VRaptor também participam no desenvolvimento do Paranamer.
 
 Para que isso seja possível, você precisa compilar seu projeto com o parametro `-g` do `javac`, que avisa ao compilador que a classe será compilada com as informações de debug.
 
@@ -72,6 +70,8 @@ Há também a opção de usar a anotação `@Named` nos parametros. Com isso voc
 ```java
 public void cadastrar(@Named("produto") Produto produto) {}
 ```
+
+Mais informações sobre esta dependência [aqui](https://github.com/caelum/vraptor4/wiki/17-Depend%C3%AAncias-e-pr%C3%A9-requisitos#wiki-paranamer).
 
 ###Escopos
 
