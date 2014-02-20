@@ -15,7 +15,7 @@ Onde `nome_do_ambiente` é o ambiente atual (`PRODUCTION` ou `DEVELOPMENT`, por 
 
 Ou se preferir, você também pode criar uma variável global do sistema chamada `VRAPTOR_ENVIRONMENT`.
 
-# nome_do_ambiente.properties
+### nome_do_ambiente.properties
 
 Seu nome_do_ambiente.properties deve ser criado em `src/main/resources`. Exemplo (development.properties):
 
@@ -25,7 +25,7 @@ email_de_teste = test.mail@mail.com
 environment.controller = true
 ```
 
-# Acessando propriedades de ambiente no seu código
+### Acessando propriedades de ambiente no seu código
 
 ```java
 import br.com.caelum.vraptor.environment.Environment;
@@ -51,7 +51,7 @@ public class myController {
 }
 ```
 
-# Acessando propriedades de ambiente no jsp
+### Acessando propriedades de ambiente no jsp
 
 ```xml
 <c:if test="${environment.isTest()}">
@@ -61,7 +61,7 @@ public class myController {
 Enviando e-mail para: ${environment.get('email_de_teste')}
 ```
 		
-# Acessando arquivos de configuração de acordo com o environment
+### Acessando arquivos de configuração de acordo com o environment
 
 Se você precisa acessar um arquivo de configuração diferente para suas bibliotecas,
 de acordo com seu ambiente, você também pode utilizar o Environemnt.
@@ -77,7 +77,7 @@ cfg.configure(environment.getResource("/hibernate.cfg.xml"));
 Para manter compatibilidade com quem não utilizava o environment, caso o arquivo não seja encontrado
 no diretório com o nome do ambiente, ele será carregado no diretório root (do classpath).
 
-# Injetando o valor de suas configuração programaticamente
+### Injetando o valor de suas configuração programaticamente
 
 Você também consegue injetar suas configurações programaticamente usando o `@Property`, por exemplo:
 
