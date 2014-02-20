@@ -13,14 +13,6 @@ Ao usar um Servlet Container como o Tomcat ou Jetty, é preciso adicionar os jar
 </listener>
 ```
 
-###WildFly
-
-O Wildfly possui uma restrição para a classe `MutableResponse`. Para contornar isso você precisa adicionar o seguinte parâmetro no arquivo `standalone.xml` na tag `servlet-container` do subsystem `undertown`:
-
-```xml
-    allow-non-standard-wrappers="true"
-```
-
 ### Tomcat
 
 Para usar CDI no Tomcat é necessário adicionar o conteúdo abaixo no arquivo `META-INF/context.xml`:
