@@ -140,3 +140,28 @@ public class TerceiroInterceptor {
 ```
 
 O VRaptor lançará uma exception se existir um ciclo na ordem dos interceptors, então tenha cuidado.
+
+###Interagindo com os interceptors do VRaptor
+
+O VRaptor possui sua própria sequência de interceptor, e você pode definir a ordem dos seus interceptors baseados na do VRaptor.
+
+Aqui estão os principais interceptors do VRaptor e o que eles produzem:
+
+* `ControllerLookupInterceptor` - o primeiro interceptor. Procura o ControllerMethod correto, que será passado como argumento nos métodos `accepts()` e `intercept()`. É o after padrão.
+
+* `ParametersInstantiatorInterceptor` - instancia os parâmetros do método baseado no request. Os parâmetros estarão disponíveis via `MethodInfo#getParameters()`.
+
+* `InstantiateInterceptor` - instancia o controller, que será passado como último parâmetro do método `intercept()`.
+
+* `ExecuteMethodInterceptor` - executa o `ControllerMethod`. O retorno do método estará disponível via `MethodInfo#getResult()`. É o before padrão.
+
+* `OutjectResult` - inclui o retorno do `ResourceMethod` na view.
+
+* `ForwardToDefaultViewInterceptor` - redireciona (forward) para a jsp padrão se nenhuma outra view foi usada.
+
+Se você precisa executar um interceptor após o `ExecuteMethodInterceptor`, você <strong>deve</strong> setar o atributo `before`, para evitar ciclos. O `ForwardToDefaultViewInterceptor` é um bom valor, já que nenhum outro interceptor pode rodar depois dele:
+
+```java
+@Intercepts(after=ExecuteMethodInterceptor.class,
+            before=ForwardToDefaultViewInterceptor.class)
+```
