@@ -29,7 +29,7 @@ Para usar CDI no Tomcat é necessário adicionar o conteúdo abaixo no arquivo `
 
 ### Jetty
 
-Para ativar os recursos do CDI no Jetty, você precisa adicionar o conteúdo abaixo no arquivo `WEB-INF/jetty-web.xml`:
+Para ativar os recursos do CDI no Jetty, você precisa adicionar o conteúdo abaixo no arquivo `WEB-INF/jetty-env.xml`:
 
 ```xml
 <!DOCTYPE Configure PUBLIC "-//Jetty//Configure//EN" "http://www.eclipse.org/jetty/configure.dtd">
