@@ -147,21 +147,12 @@ O VRaptor possui sua própria sequência de interceptor, e você pode definir a 
 
 Aqui estão os principais interceptors do VRaptor e o que eles produzem:
 
-* `ControllerLookupInterceptor` - o primeiro interceptor. Procura o ControllerMethod correto, que será passado como argumento nos métodos `accepts()` e `intercept()`. É o after padrão.
+* `ExceptionHandlerInterceptor` - responsável por capturar os erros lançados pela aplicação.
 
-* `ParametersInstantiatorInterceptor` - instancia os parâmetros do método baseado no request. Os parâmetros estarão disponíveis via `MethodInfo#getParameters()`.
+* `FlashInterceptor` - adiciona na `HttpSession` todos os atributos do escopo `RequestScoped` e adiciona na próxima requisição.
 
-* `InstantiateInterceptor` - instancia o controller, que será passado como último parâmetro do método `intercept()`.
-
-* `ExecuteMethodInterceptor` - executa o `ControllerMethod`. O retorno do método estará disponível via `MethodInfo#getResult()`. É o before padrão.
-
-* `OutjectResult` - inclui o retorno do `ResourceMethod` na view.
-
-* `ForwardToDefaultViewInterceptor` - redireciona (forward) para a jsp padrão se nenhuma outra view foi usada.
-
-Se você precisa executar um interceptor após o `ExecuteMethodInterceptor`, você <strong>deve</strong> setar o atributo `before`, para evitar ciclos. O `ForwardToDefaultViewInterceptor` é um bom valor, já que nenhum outro interceptor pode rodar depois dele:
+Se você precisa executar um interceptor após o `FlashInterceptor` e antes de `ExceptionHandlerInterceptor`, basta usar o exemplo abaixo: 
 
 ```java
-@Intercepts(after=ExecuteMethodInterceptor.class,
-            before=ForwardToDefaultViewInterceptor.class)
+@Intercepts(before=ExceptionHandlerInterceptor.class, after=FlashInterceptor.class)
 ```
