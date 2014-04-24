@@ -65,7 +65,7 @@ O VRaptor 4 usa como padrão o Maven para gerenciar as dependências. Com isso b
 <dependency>
     <groupId>br.com.caelum</groupId>
     <artifactId>vraptor</artifactId>
-    <version>4.0.0</version> <!--or the latest version-->
+    <version>4.0.0.Final</version> <!--or the latest version-->
 </dependency>
 ```
 
